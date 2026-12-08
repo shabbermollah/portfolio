@@ -6,7 +6,7 @@ Govt. Polytechnic Institute.
 
 ## Live
 
-https://portfolio-eight-lake-62.vercel.app/
+https://shabbermollah.vercel.app/
 
 ## Tech
 
