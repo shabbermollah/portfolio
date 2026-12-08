@@ -70,7 +70,7 @@ export default function App() {
   const [menuOpen, setMenuOpen] = useState(false)
 
   return (
-    <div className="min-h-screen bg-white font-body text-slate-800 antialiased">
+    <div className="min-h-screen bg-[#f6f4ff] font-body text-slate-800 antialiased">
       {/* NAVBAR */}
       <header className="sticky top-0 z-50 border-b border-white/5 bg-slate-950/95 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8 md:h-20">
@@ -246,7 +246,7 @@ export default function App() {
       </section>
 
       {/* SKILLS */}
-      <section id="skills" className="bg-slate-50 py-16 md:py-24">
+      <section id="skills" className="bg-[#eae6ff] py-16 md:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <SectionHeading
             title="Skills"
@@ -331,7 +331,7 @@ export default function App() {
       </section>
 
       {/* EXPERIENCE & EDUCATION */}
-      <section id="experience" className="bg-slate-50 py-16 md:py-24">
+      <section id="experience" className="bg-[#eae6ff] py-16 md:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <SectionHeading title="Experience & Education" />
           <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-2">
@@ -410,7 +410,7 @@ export default function App() {
       </section>
 
       {/* VOLUNTEERING */}
-      <section className="bg-slate-50 py-16 md:py-24">
+      <section className="bg-[#eae6ff] py-16 md:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <SectionHeading title="Volunteering" />
           <div className="mx-auto grid max-w-3xl gap-4 sm:grid-cols-2">
