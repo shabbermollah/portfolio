@@ -33,7 +33,7 @@ const PROJECTS = [
     title: 'Bhai Bon Electronics And Furniture — Offline Shop Management App',
     date: 'Nov 2026 – Present',
     description:
-      'An offline Android app for our family electronics and furniture shop — product entries, billing and invoices, backup and restore. Built with HTML, CSS, JavaScript and Android WebView.',
+      'An offline Android app for my uncle’s electronics and furniture shop — product entries, billing and invoices, backup and restore. Built with HTML, CSS, JavaScript and Android WebView.',
     tags: ['JavaScript', 'WebView', 'IndexedDB', 'Offline-first'],
     link: LINKEDIN,
     linkLabel: 'View on LinkedIn',
@@ -176,8 +176,8 @@ export default function App() {
             <p className="mx-auto mt-5 max-w-md leading-relaxed text-slate-400 md:mx-0">
               I help customers with software problems — troubleshooting,
               problem solving, and development — for a cloud-based product.
-              I&rsquo;m also building an offline shop-management app for our
-              family business, Bhai Bon Electronics And Furniture, and
+              I&rsquo;m also building an offline shop-management app for my
+              uncle’s business, Bhai Bon Electronics And Furniture, and
               learning full-stack web development.
             </p>
 
@@ -241,7 +241,7 @@ export default function App() {
           </p>
           <p>
             Outside work, I build things. I made an offline shop-management
-            app for our family business, and I&rsquo;m learning React by
+            app for my uncle’s business, and I&rsquo;m learning React by
             building a study-planner homepage. I also volunteer as crowd
             control with RunRise Nation and have donated blood 11 times since
             2023.
