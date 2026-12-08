@@ -167,7 +167,7 @@ export default function App() {
               Shabber Mollah
             </h1>
             <p className="mt-4 text-lg font-semibold text-brand-400 sm:text-xl">
-              Software Support Intern · MySolutions
+              Software Support Intern · MySolution
             </p>
             <p className="mt-1 text-lg font-semibold text-brand-300 sm:text-xl">
               CST Student · KIPI
@@ -213,7 +213,7 @@ export default function App() {
             {/* floating chips */}
             <div className="absolute right-0 top-8 hidden items-center gap-2 rounded-full border border-white/10 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white shadow-lg backdrop-blur sm:flex lg:right-4">
               <span className="h-2 w-2 rounded-full bg-emerald-400"></span>
-              MySolutions Intern
+              MySolution Intern
             </div>
             <div className="absolute bottom-8 left-0 hidden items-center gap-2 rounded-full border border-white/10 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white shadow-lg backdrop-blur sm:flex lg:left-4">
               <span className="h-2 w-2 rounded-full bg-brand-400"></span>
@@ -229,7 +229,7 @@ export default function App() {
         <div className="mx-auto max-w-3xl space-y-5 text-center leading-relaxed text-slate-600 md:text-left">
           <p>
             I&rsquo;m a Computer Science student at Kishoreganj Govt.
-            Polytechnic Institute and a Software Support Intern at MySolutions,
+            Polytechnic Institute and a Software Support Intern at MySolution,
             where I work with a cloud-based software product (backend built in
             C#). My work is a mix of software service sales, problem solving,
             troubleshooting, and development — explaining software to customers
@@ -341,7 +341,7 @@ export default function App() {
               </h3>
               <div className="mt-4">
                 <p className="font-semibold text-slate-900">
-                  Software Support Intern, MySolutions
+                  Software Support Intern, MySolution
                 </p>
                 <p className="mt-1 text-sm font-medium text-brand-600">
                   Internship, Oct 2026 – Present

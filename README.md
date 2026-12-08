@@ -1,7 +1,7 @@
 # Shabber Mollah — Portfolio
 
 Personal portfolio website of **Shabber Mollah** — Software Support Intern at
-MySolutions and Computer Science and Technology (CST) student at Kishoreganj
+MySolution and Computer Science and Technology (CST) student at Kishoreganj
 Govt. Polytechnic Institute.
 
 ## Live
