@@ -167,11 +167,10 @@ export default function App() {
               Shabber Mollah
             </h1>
             <p className="mt-4 text-lg font-semibold text-brand-400 sm:text-xl">
-              Software Support Intern at MySolutions
+              Software Support Intern · MySolutions
             </p>
             <p className="mt-1 text-lg font-semibold text-brand-300 sm:text-xl">
-              Computer Science Student at Kishoreganj Govt. Polytechnic
-              Institute
+              CST Student · KIPI
             </p>
             <p className="mx-auto mt-5 max-w-md leading-relaxed text-slate-400 md:mx-0">
               I help customers solve software problems — and I&rsquo;m learning
@@ -198,16 +197,16 @@ export default function App() {
 
           <div className="relative flex justify-center py-4">
             {/* soft glow behind the photo */}
-            <div className="absolute left-1/2 top-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 animate-glow rounded-full bg-brand-500/30 blur-3xl sm:h-96 sm:w-96"></div>
+            <div className="absolute left-1/2 top-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 animate-glow rounded-full bg-brand-500/30 blur-3xl sm:h-80 sm:w-80"></div>
             {/* dashed rectangle outline, offset for depth */}
-            <div className="absolute left-1/2 top-1/2 ml-4 mt-4 h-72 w-56 -translate-x-1/2 -translate-y-1/2 rounded-[2rem] border-2 border-dashed border-brand-400/40 sm:h-[23rem] sm:w-72"></div>
+            <div className="absolute left-1/2 top-1/2 ml-4 mt-4 h-64 w-48 -translate-x-1/2 -translate-y-1/2 rounded-[2rem] border-2 border-dashed border-brand-400/40 sm:h-80 sm:w-64"></div>
 
             {/* rectangle photo with gradient ring, gentle float */}
             <div className="relative animate-float rounded-[1.75rem] bg-gradient-to-b from-brand-300 via-brand-500 to-indigo-700 p-1.5 shadow-2xl shadow-brand-500/40">
               <img
                 src="/shabber.jpg"
                 alt="Portrait of Shabber Mollah"
-                className="h-72 w-56 rounded-[1.4rem] object-cover object-top sm:h-[23rem] sm:w-72"
+                className="h-64 w-48 rounded-[1.4rem] object-cover object-top sm:h-80 sm:w-64"
               />
             </div>
 
