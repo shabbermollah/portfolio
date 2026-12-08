@@ -6,7 +6,7 @@ Govt. Polytechnic Institute.
 
 ## Live
 
-Deploying on Vercel — the live link will be added here once it is up.
+https://portfolio-eight-lake-62.vercel.app/
 
 ## Tech
 
