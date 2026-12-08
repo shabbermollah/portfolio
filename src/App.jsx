@@ -174,11 +174,8 @@ export default function App() {
               Institute
             </p>
             <p className="mx-auto mt-5 max-w-md leading-relaxed text-slate-400 md:mx-0">
-              I help customers with software problems — troubleshooting,
-              problem solving, and development — for a cloud-based product.
-              I&rsquo;m also building an offline shop-management app for my
-              uncle’s business, Bhai Bon Electronics And Furniture, and
-              learning full-stack web development.
+              I help customers solve software problems — and I&rsquo;m learning
+              full-stack web development.
             </p>
 
             <div className="mt-8 flex flex-wrap justify-center gap-4 md:justify-start">
