@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 const LINKEDIN = 'https://www.linkedin.com/in/shabbermollah'
 const GITHUB = 'https://github.com/shabbermollah'
@@ -59,9 +59,66 @@ const PROJECTS = [
 
 function SectionHeading({ title, subtitle }) {
   return (
-    <div className="mb-10 w-full text-center">
+    <Reveal className="mb-10 w-full text-center">
       <h2 className="text-3xl font-bold text-slate-900 sm:text-4xl">{title}</h2>
       {subtitle ? <p className="mt-3 text-slate-500">{subtitle}</p> : null}
+    </Reveal>
+  )
+}
+
+function Reveal({ children, className = '', delay = 0 }) {
+  const ref = useRef(null)
+  const [visible, setVisible] = useState(false)
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true)
+          observer.disconnect()
+        }
+      },
+      { threshold: 0.12 }
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
+
+  return (
+    <div
+      ref={ref}
+      style={{ transitionDelay: `${delay}ms` }}
+      className={`${className} transition-all duration-700 ease-out ${
+        visible ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'
+      }`}
+    >
+      {children}
+    </div>
+  )
+}
+
+function ScrollProgress() {
+  const [progress, setProgress] = useState(0)
+
+  useEffect(() => {
+    const onScroll = () => {
+      const el = document.documentElement
+      const total = el.scrollHeight - el.clientHeight
+      setProgress(total > 0 ? (el.scrollTop / total) * 100 : 0)
+    }
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  return (
+    <div className="fixed left-0 top-0 z-[60] h-1 w-full">
+      <div
+        className="h-full bg-brand-500 transition-[width] duration-100"
+        style={{ width: `${progress}%` }}
+      />
     </div>
   )
 }
@@ -71,6 +128,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#f6f4ff] font-body text-slate-800 antialiased">
+      <ScrollProgress />
       {/* NAVBAR */}
       <header className="sticky top-0 z-50 border-b border-white/5 bg-slate-950/95 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8 md:h-20">
@@ -157,33 +215,36 @@ export default function App() {
         className="relative flex min-h-[calc(100vh-4rem)] items-center overflow-hidden bg-slate-950 md:min-h-[calc(100vh-5rem)]"
       >
         <div className="pointer-events-none absolute inset-0">
-          <div className="absolute -right-24 -top-24 h-96 w-96 rounded-full bg-brand-600/30 blur-3xl"></div>
-          <div className="absolute -bottom-24 -left-24 h-96 w-96 rounded-full bg-brand-800/30 blur-3xl"></div>
+          <div className="absolute -right-24 -top-24 h-96 w-96 animate-drift rounded-full bg-brand-600/30 blur-3xl"></div>
+          <div
+            className="absolute -bottom-24 -left-24 h-96 w-96 animate-drift rounded-full bg-brand-800/30 blur-3xl"
+            style={{ animationDelay: '4s' }}
+          ></div>
         </div>
 
         <div className="relative mx-auto grid w-full max-w-7xl items-center gap-12 px-5 py-16 sm:px-8 md:grid-cols-2 md:py-24">
           <div className="text-center md:text-left">
-            <span className="mb-5 inline-block rounded-full border border-brand-500/30 bg-brand-500/10 px-4 py-1.5 text-xs font-semibold text-brand-300">
+            <span className="mb-5 inline-block animate-fade-up rounded-full border border-brand-500/30 bg-brand-500/10 px-4 py-1.5 text-xs font-semibold text-brand-300">
               Hello, I&rsquo;m
             </span>
-            <h1 className="font-display text-4xl font-extrabold leading-tight text-white sm:text-5xl lg:text-6xl">
+            <h1 className="animate-fade-up font-display text-4xl font-extrabold leading-tight text-white sm:text-5xl lg:text-6xl" style={{ animationDelay: '100ms' }}>
               Shabber Mollah
             </h1>
-            <p className="mt-4 text-lg font-semibold text-brand-400 sm:text-xl">
+            <p className="mt-4 animate-fade-up text-lg font-semibold text-brand-400 sm:text-xl" style={{ animationDelay: '200ms' }}>
               Software Support Intern · MySolution
             </p>
-            <p className="mt-1 text-lg font-semibold text-brand-300 sm:text-xl">
+            <p className="mt-1 animate-fade-up text-lg font-semibold text-brand-300 sm:text-xl" style={{ animationDelay: '280ms' }}>
               CST Student · KIPI
             </p>
-            <p className="mt-1 text-lg font-semibold text-brand-200 sm:text-xl">
+            <p className="mt-1 animate-fade-up text-lg font-semibold text-brand-200 sm:text-xl" style={{ animationDelay: '360ms' }}>
               Aspiring Full-Stack Developer
             </p>
-            <p className="mx-auto mt-5 max-w-md leading-relaxed text-slate-400 md:mx-0">
+            <p className="mx-auto mt-5 max-w-md animate-fade-up leading-relaxed text-slate-400 md:mx-0" style={{ animationDelay: '450ms' }}>
               I help customers solve software problems — and I&rsquo;m learning
               full-stack web development.
             </p>
 
-            <div className="mt-8 flex flex-wrap justify-center gap-4 md:justify-start">
+            <div className="mt-8 flex animate-fade-up flex-wrap justify-center gap-4 md:justify-start" style={{ animationDelay: '550ms' }}>
               <a
                 href="#projects"
                 className="inline-flex items-center gap-2 rounded-full bg-brand-500 px-6 py-3 font-semibold text-white shadow-lg shadow-brand-500/30 transition-all hover:scale-105 hover:bg-brand-600"
@@ -201,7 +262,7 @@ export default function App() {
             </div>
           </div>
 
-          <div className="relative flex justify-center py-4">
+          <div className="relative flex animate-fade-up justify-center py-4" style={{ animationDelay: '250ms' }}>
             {/* rotating conic glow behind the photo */}
             <div className="absolute left-1/2 top-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 sm:h-96 sm:w-96">
               <div className="h-full w-full animate-spin-slow rounded-full bg-[conic-gradient(from_0deg,#6c5ce7,#a89ff7,#3d269d,#6c5ce7)] opacity-40 blur-3xl"></div>
@@ -242,6 +303,7 @@ export default function App() {
       {/* ABOUT */}
       <section id="about" className="mx-auto flex min-h-screen w-full max-w-7xl scroll-mt-16 flex-col justify-center px-5 py-16 sm:px-8 md:scroll-mt-20 md:py-24">
         <SectionHeading title="About Me" />
+        <Reveal className="w-full" delay={100}>
         <div className="mx-auto w-full max-w-3xl space-y-5 text-center leading-relaxed text-slate-600 md:text-left">
           <p>
             I&rsquo;m a Computer Science student at Kishoreganj Govt.
@@ -259,6 +321,7 @@ export default function App() {
             2023.
           </p>
         </div>
+        </Reveal>
       </section>
 
       {/* SKILLS */}
@@ -269,10 +332,10 @@ export default function App() {
             subtitle="What I can do today, and what I'm learning next."
           />
           <div className="grid gap-6 md:grid-cols-3">
-            {SKILL_GROUPS.map((group) => (
+            {SKILL_GROUPS.map((group, i) => (
+              <Reveal key={group.title} delay={i * 120} className="h-full">
               <div
-                key={group.title}
-                className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+                className="h-full rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg"
               >
                 <h3 className="font-display text-lg font-semibold text-slate-900">
                   {group.title}
@@ -288,6 +351,7 @@ export default function App() {
                   ))}
                 </div>
               </div>
+            </Reveal>
             ))}
           </div>
         </div>
@@ -300,10 +364,10 @@ export default function App() {
           subtitle="Things I've built — and one I'm planning next."
         />
         <div className="grid w-full gap-6 md:grid-cols-3">
-          {PROJECTS.map((project) => (
+          {PROJECTS.map((project, i) => (
+            <Reveal key={project.title} delay={i * 120} className="h-full">
             <article
-              key={project.title}
-              className="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md"
+              className="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg"
             >
               <div className="flex items-start justify-between gap-3">
                 <h3 className="font-display text-lg font-semibold leading-snug text-slate-900">
@@ -342,6 +406,7 @@ export default function App() {
                 </a>
               ) : null}
             </article>
+            </Reveal>
           ))}
         </div>
       </section>
@@ -351,7 +416,8 @@ export default function App() {
         <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
           <SectionHeading title="Experience & Education" />
           <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-2">
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+            <Reveal className="h-full">
+            <div className="h-full rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg">
               <h3 className="font-display text-lg font-semibold text-slate-900">
                 Experience
               </h3>
@@ -369,8 +435,10 @@ export default function App() {
                 </p>
               </div>
             </div>
+            </Reveal>
 
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+            <Reveal delay={120} className="h-full">
+            <div className="h-full rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg">
               <h3 className="font-display text-lg font-semibold text-slate-900">
                 Education
               </h3>
@@ -393,6 +461,7 @@ export default function App() {
                 </div>
               </div>
             </div>
+            </Reveal>
           </div>
         </div>
       </section>
@@ -401,7 +470,8 @@ export default function App() {
       <section className="mx-auto flex min-h-screen w-full max-w-7xl flex-col justify-center px-5 py-16 sm:px-8 md:py-24">
         <SectionHeading title="Certifications & Courses" />
         <div className="mx-auto w-full max-w-3xl space-y-4">
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <Reveal delay={0}>
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all hover:-translate-y-1 hover:shadow-md">
             <p className="font-semibold text-slate-900">
               Introduction to Python Programming, Bohubrihi
             </p>
@@ -409,19 +479,24 @@ export default function App() {
               Sep 2023 · Credential ID: 6513ffc24d14952b3678c661
             </p>
           </div>
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          </Reveal>
+          <Reveal delay={100}>
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all hover:-translate-y-1 hover:shadow-md">
             <p className="font-semibold text-slate-900">
               Full Stack Web Development with JavaScript (MERN) — Ostad,
               Batch 18
             </p>
             <p className="mt-1 text-sm text-slate-600">In progress</p>
           </div>
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          </Reveal>
+          <Reveal delay={200}>
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all hover:-translate-y-1 hover:shadow-md">
             <p className="font-semibold text-slate-900">
               AI Product Building Bootcamp — Programming Hero
             </p>
             <p className="mt-1 text-sm text-slate-600">In progress</p>
           </div>
+          </Reveal>
         </div>
       </section>
 
@@ -430,18 +505,22 @@ export default function App() {
         <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
           <SectionHeading title="Volunteering" />
           <div className="mx-auto grid max-w-3xl gap-4 sm:grid-cols-2">
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+            <Reveal className="h-full">
+            <div className="h-full rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg">
               <p className="font-semibold text-slate-900">
                 Crowd Control Volunteer, RunRise Nation
               </p>
               <p className="mt-1 text-sm text-slate-600">Nov 2026</p>
             </div>
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+            </Reveal>
+            <Reveal delay={120} className="h-full">
+            <div className="h-full rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg">
               <p className="font-semibold text-slate-900">Blood Donor</p>
               <p className="mt-1 text-sm text-slate-600">
                 11 donations since March 2023
               </p>
             </div>
+            </Reveal>
           </div>
         </div>
       </section>
@@ -452,6 +531,7 @@ export default function App() {
           title="Get In Touch"
           subtitle="Want to talk about software, a project, or an opportunity? Reach out."
         />
+        <Reveal className="w-full" delay={100}>
         <div className="mx-auto flex w-full max-w-2xl flex-col items-center gap-3 text-center">
           <a
             href={`mailto:${EMAIL}`}
@@ -478,6 +558,7 @@ export default function App() {
             </a>
           </div>
         </div>
+        </Reveal>
       </section>
 
       {/* FOOTER */}
