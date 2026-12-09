@@ -15,6 +15,9 @@
   --font-body: "Inter", sans-serif;
   --animate-float: float 6s ease-in-out infinite;
   --animate-glow: glow 5s ease-in-out infinite;
+  --animate-spin-slow: spin-slow 12s linear infinite;
+  --animate-shine: shine 5s ease-in-out infinite;
+  --animate-bob: bob 4s ease-in-out infinite;
 
   @keyframes float {
     0%,
@@ -33,6 +36,41 @@
     }
     50% {
       opacity: 1;
+    }
+  }
+
+  @keyframes spin-slow {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes shine {
+    0% {
+      transform: translateX(-220%) skewX(-15deg);
+      opacity: 0;
+    }
+    15% {
+      opacity: 1;
+    }
+    55% {
+      transform: translateX(320%) skewX(-15deg);
+      opacity: 1;
+    }
+    60%,
+    100% {
+      transform: translateX(320%) skewX(-15deg);
+      opacity: 0;
+    }
+  }
+
+  @keyframes bob {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-6px);
     }
   }
 }

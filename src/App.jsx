@@ -59,7 +59,7 @@ const PROJECTS = [
 
 function SectionHeading({ title, subtitle }) {
   return (
-    <div className="mb-10 text-center">
+    <div className="mb-10 w-full text-center">
       <h2 className="text-3xl font-bold text-slate-900 sm:text-4xl">{title}</h2>
       {subtitle ? <p className="mt-3 text-slate-500">{subtitle}</p> : null}
     </div>
@@ -152,13 +152,16 @@ export default function App() {
       </header>
 
       {/* HERO */}
-      <section id="home" className="relative overflow-hidden bg-slate-950">
+      <section
+        id="home"
+        className="relative flex min-h-[calc(100vh-4rem)] items-center overflow-hidden bg-slate-950 md:min-h-[calc(100vh-5rem)]"
+      >
         <div className="pointer-events-none absolute inset-0">
           <div className="absolute -right-24 -top-24 h-96 w-96 rounded-full bg-brand-600/30 blur-3xl"></div>
           <div className="absolute -bottom-24 -left-24 h-96 w-96 rounded-full bg-brand-800/30 blur-3xl"></div>
         </div>
 
-        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 py-16 sm:px-8 md:grid-cols-2 md:py-24">
+        <div className="relative mx-auto grid w-full max-w-7xl items-center gap-12 px-5 py-16 sm:px-8 md:grid-cols-2 md:py-24">
           <div className="text-center md:text-left">
             <span className="mb-5 inline-block rounded-full border border-brand-500/30 bg-brand-500/10 px-4 py-1.5 text-xs font-semibold text-brand-300">
               Hello, I&rsquo;m
@@ -171,6 +174,9 @@ export default function App() {
             </p>
             <p className="mt-1 text-lg font-semibold text-brand-300 sm:text-xl">
               CST Student · KIPI
+            </p>
+            <p className="mt-1 text-lg font-semibold text-brand-200 sm:text-xl">
+              Aspiring Full-Stack Developer
             </p>
             <p className="mx-auto mt-5 max-w-md leading-relaxed text-slate-400 md:mx-0">
               I help customers solve software problems — and I&rsquo;m learning
@@ -196,26 +202,36 @@ export default function App() {
           </div>
 
           <div className="relative flex justify-center py-4">
+            {/* rotating conic glow behind the photo */}
+            <div className="absolute left-1/2 top-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 sm:h-96 sm:w-96">
+              <div className="h-full w-full animate-spin-slow rounded-full bg-[conic-gradient(from_0deg,#6c5ce7,#a89ff7,#3d269d,#6c5ce7)] opacity-40 blur-3xl"></div>
+            </div>
             {/* soft glow behind the photo */}
             <div className="absolute left-1/2 top-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 animate-glow rounded-full bg-brand-500/30 blur-3xl sm:h-80 sm:w-80"></div>
             {/* dashed rectangle outline, offset for depth */}
             <div className="absolute left-1/2 top-1/2 ml-4 mt-4 h-64 w-48 -translate-x-1/2 -translate-y-1/2 rounded-[2rem] border-2 border-dashed border-brand-400/40 sm:h-80 sm:w-64"></div>
 
-            {/* rectangle photo with gradient ring, gentle float */}
+            {/* rectangle photo with gradient ring, gentle float and shine sweep */}
             <div className="relative animate-float rounded-[1.75rem] bg-gradient-to-b from-brand-300 via-brand-500 to-indigo-700 p-1.5 shadow-2xl shadow-brand-500/40">
-              <img
-                src="/shabber.jpg"
-                alt="Portrait of Shabber Mollah"
-                className="h-64 w-48 rounded-[1.4rem] object-cover object-top sm:h-80 sm:w-64"
-              />
+              <div className="relative overflow-hidden rounded-[1.4rem]">
+                <img
+                  src="/shabber.jpg"
+                  alt="Portrait of Shabber Mollah"
+                  className="h-64 w-48 rounded-[1.4rem] object-cover object-top sm:h-80 sm:w-64"
+                />
+                <div className="pointer-events-none absolute inset-y-0 left-0 w-1/2 animate-shine bg-gradient-to-r from-transparent via-white/30 to-transparent"></div>
+              </div>
             </div>
 
             {/* floating chips */}
-            <div className="absolute right-0 top-8 hidden items-center gap-2 rounded-full border border-white/10 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white shadow-lg backdrop-blur sm:flex lg:right-4">
+            <div className="absolute right-0 top-8 hidden animate-bob items-center gap-2 rounded-full border border-white/10 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white shadow-lg backdrop-blur sm:flex lg:right-4">
               <span className="h-2 w-2 rounded-full bg-emerald-400"></span>
               MySolution Intern
             </div>
-            <div className="absolute bottom-8 left-0 hidden items-center gap-2 rounded-full border border-white/10 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white shadow-lg backdrop-blur sm:flex lg:left-4">
+            <div
+              className="absolute bottom-8 left-0 hidden animate-bob items-center gap-2 rounded-full border border-white/10 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white shadow-lg backdrop-blur sm:flex lg:left-4"
+              style={{ animationDelay: '2s' }}
+            >
               <span className="h-2 w-2 rounded-full bg-brand-400"></span>
               KIPI · CST Student
             </div>
@@ -224,9 +240,9 @@ export default function App() {
       </section>
 
       {/* ABOUT */}
-      <section id="about" className="mx-auto max-w-7xl px-5 py-16 sm:px-8 md:py-24">
+      <section id="about" className="mx-auto flex min-h-screen w-full max-w-7xl scroll-mt-16 flex-col justify-center px-5 py-16 sm:px-8 md:scroll-mt-20 md:py-24">
         <SectionHeading title="About Me" />
-        <div className="mx-auto max-w-3xl space-y-5 text-center leading-relaxed text-slate-600 md:text-left">
+        <div className="mx-auto w-full max-w-3xl space-y-5 text-center leading-relaxed text-slate-600 md:text-left">
           <p>
             I&rsquo;m a Computer Science student at Kishoreganj Govt.
             Polytechnic Institute and a Software Support Intern at MySolution,
@@ -246,8 +262,8 @@ export default function App() {
       </section>
 
       {/* SKILLS */}
-      <section id="skills" className="bg-[#eae6ff] py-16 md:py-24">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <section id="skills" className="flex min-h-screen scroll-mt-16 flex-col justify-center bg-[#eae6ff] py-16 md:scroll-mt-20 md:py-24">
+        <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
           <SectionHeading
             title="Skills"
             subtitle="What I can do today, and what I'm learning next."
@@ -278,12 +294,12 @@ export default function App() {
       </section>
 
       {/* PROJECTS */}
-      <section id="projects" className="mx-auto max-w-7xl px-5 py-16 sm:px-8 md:py-24">
+      <section id="projects" className="mx-auto flex min-h-screen w-full max-w-7xl scroll-mt-16 flex-col justify-center px-5 py-16 sm:px-8 md:scroll-mt-20 md:py-24">
         <SectionHeading
           title="Projects"
           subtitle="Things I've built — and one I'm planning next."
         />
-        <div className="grid gap-6 md:grid-cols-3">
+        <div className="grid w-full gap-6 md:grid-cols-3">
           {PROJECTS.map((project) => (
             <article
               key={project.title}
@@ -331,8 +347,8 @@ export default function App() {
       </section>
 
       {/* EXPERIENCE & EDUCATION */}
-      <section id="experience" className="bg-[#eae6ff] py-16 md:py-24">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <section id="experience" className="flex min-h-screen scroll-mt-16 flex-col justify-center bg-[#eae6ff] py-16 md:scroll-mt-20 md:py-24">
+        <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
           <SectionHeading title="Experience & Education" />
           <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-2">
             <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
@@ -382,9 +398,9 @@ export default function App() {
       </section>
 
       {/* CERTIFICATIONS & COURSES */}
-      <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 md:py-24">
+      <section className="mx-auto flex min-h-screen w-full max-w-7xl flex-col justify-center px-5 py-16 sm:px-8 md:py-24">
         <SectionHeading title="Certifications & Courses" />
-        <div className="mx-auto max-w-3xl space-y-4">
+        <div className="mx-auto w-full max-w-3xl space-y-4">
           <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
             <p className="font-semibold text-slate-900">
               Introduction to Python Programming, Bohubrihi
@@ -410,8 +426,8 @@ export default function App() {
       </section>
 
       {/* VOLUNTEERING */}
-      <section className="bg-[#eae6ff] py-16 md:py-24">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <section className="flex min-h-screen flex-col justify-center bg-[#eae6ff] py-16 md:py-24">
+        <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
           <SectionHeading title="Volunteering" />
           <div className="mx-auto grid max-w-3xl gap-4 sm:grid-cols-2">
             <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
@@ -431,12 +447,12 @@ export default function App() {
       </section>
 
       {/* CONTACT */}
-      <section id="contact" className="mx-auto max-w-7xl px-5 py-16 sm:px-8 md:py-24">
+      <section id="contact" className="mx-auto flex min-h-screen w-full max-w-7xl scroll-mt-16 flex-col justify-center px-5 py-16 sm:px-8 md:scroll-mt-20 md:py-24">
         <SectionHeading
           title="Get In Touch"
           subtitle="Want to talk about software, a project, or an opportunity? Reach out."
         />
-        <div className="mx-auto flex max-w-2xl flex-col items-center gap-3 text-center">
+        <div className="mx-auto flex w-full max-w-2xl flex-col items-center gap-3 text-center">
           <a
             href={`mailto:${EMAIL}`}
             className="font-semibold text-brand-600 hover:text-brand-700"
@@ -465,8 +481,76 @@ export default function App() {
       </section>
 
       {/* FOOTER */}
-      <footer className="border-t border-slate-200 bg-slate-950 py-6 text-center text-sm text-slate-400">
-        © 2026 Shabber Mollah
+      <footer className="bg-slate-950 text-slate-400">
+        <div className="mx-auto grid max-w-7xl gap-10 px-5 py-12 sm:px-8 md:grid-cols-3">
+          <div>
+            <p className="font-display text-lg font-bold text-white">
+              Shabber Mollah
+            </p>
+            <p className="mt-3 text-sm leading-relaxed">
+              Software Support Intern · MySolution
+              <br />
+              CST Student · KIPI
+              <br />
+              Aspiring Full-Stack Developer
+            </p>
+          </div>
+
+          <div>
+            <p className="font-display text-sm font-semibold uppercase tracking-wider text-white">
+              Quick Links
+            </p>
+            <ul className="mt-3 space-y-2 text-sm">
+              {NAV_LINKS.map((link) => (
+                <li key={link.href}>
+                  <a href={link.href} className="transition-colors hover:text-white">
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <p className="font-display text-sm font-semibold uppercase tracking-wider text-white">
+              Connect
+            </p>
+            <ul className="mt-3 space-y-2 text-sm">
+              <li>
+                <a
+                  href={LINKEDIN}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="transition-colors hover:text-white"
+                >
+                  LinkedIn
+                </a>
+              </li>
+              <li>
+                <a
+                  href={GITHUB}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="transition-colors hover:text-white"
+                >
+                  GitHub
+                </a>
+              </li>
+              <li>
+                <a
+                  href={`mailto:${EMAIL}`}
+                  className="transition-colors hover:text-white"
+                >
+                  {EMAIL}
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="border-t border-white/10 py-5 text-center text-sm">
+          © 2026 Shabber Mollah · Built with React &amp; Tailwind CSS
+        </div>
       </footer>
     </div>
   )
