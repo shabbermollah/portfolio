@@ -130,11 +130,12 @@ function ProjectVisual({ kind, demoLabel }) {
 
 function CaseStudyModal({ project, t, lang, onClose }) {
   useEffect(() => {
+    if (!project) return
     const onKey = (e) => { if (e.key === 'Escape') onClose() }
     window.addEventListener('keydown', onKey)
     document.body.style.overflow = 'hidden'
     return () => { window.removeEventListener('keydown', onKey); document.body.style.overflow = '' }
-  }, [onClose])
+  }, [project, onClose])
   if (!project) return null
   const p = project[lang]
   return (
@@ -344,9 +345,9 @@ export default function App() {
       </header>
 
       {/* HERO */}
-      <section id="home" className="relative flex flex-col overflow-hidden bg-[#04061a]">
-        {/* layered background: base gradient + grid + aurora orbs */}
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_75%_-10%,rgba(108,92,231,0.45),transparent),radial-gradient(ellipse_60%_50%_at_8%_110%,rgba(34,211,238,0.22),transparent),linear-gradient(160deg,#070b2e_0%,#04061a_55%,#0d0630_100%)]" />
+      <section id="home" className="relative flex flex-col overflow-hidden bg-[#2a1b8f] transition-colors duration-500 dark:bg-[#04061a]">
+        {/* layered background: base gradient + grid + aurora orbs (lighter indigo in light mode, deep navy in dark) */}
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_75%_-10%,rgba(168,159,247,0.65),transparent),radial-gradient(ellipse_60%_50%_at_8%_110%,rgba(34,211,238,0.4),transparent),linear-gradient(160deg,#3b2bb5_0%,#24147a_55%,#4c1d95_100%)] transition-opacity duration-500 dark:bg-[radial-gradient(ellipse_80%_60%_at_75%_-10%,rgba(108,92,231,0.45),transparent),radial-gradient(ellipse_60%_50%_at_8%_110%,rgba(34,211,238,0.22),transparent),linear-gradient(160deg,#070b2e_0%,#04061a_55%,#0d0630_100%)]" />
         <div className="hero-grid-bg pointer-events-none absolute inset-0" />
         <div className="pointer-events-none absolute inset-0">
           <div className="hero-aurora absolute -right-32 -top-32 h-[28rem] w-[28rem] rounded-full bg-brand-600/40 blur-3xl" />
