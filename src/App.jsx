@@ -418,7 +418,7 @@ export default function App() {
                 <span className="block text-[10px] font-medium text-slate-300">{t.cardCertSub}</span>
               </span>
             </div>
-            <div className="glass-card float-card absolute -right-1 top-1/3 rounded-2xl px-3.5 py-2.5 sm:-right-5" style={{ '--tilt': '3deg', animationDelay: '-2s', background: 'rgba(7,9,32,0.82)' }}>
+            <div className="glass-card float-card absolute -right-1 bottom-20 rounded-2xl px-3.5 py-2.5 sm:-right-6 sm:bottom-3" style={{ '--tilt': '3deg', animationDelay: '-2s', background: 'rgba(7,9,32,0.82)' }}>
               <span className="flex items-center gap-2 text-left leading-tight">
                 <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 to-cyan-500 text-sm font-extrabold text-white">B</span>
                 <span>
