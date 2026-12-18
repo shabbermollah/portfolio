@@ -33,6 +33,8 @@ export const T = {
     journey: [
       ['2022', 'Completed SSC (Vocational)', 'Finished SSC (Vocational) at Gazipur Govt. Technical School & College with GPA 4.79.'],
       ['2022', 'Started at KIPI', 'Began studying Computer Science and Technology at Kishoreganj Govt. Polytechnic Institute.'],
+      ['3rd semester', 'Learned HTML, CSS & Bootstrap', 'My first steps into web development at KIPI — learning how web pages are built and styled.'],
+      ['4th semester', 'Built my first website', "It wasn't perfect, but finishing it made me really happy — back then it felt like a huge achievement."],
       ['Mar 2023', 'First blood donation', 'Donated blood for the first time — 11 donations and counting since then.'],
       ['Sep 2023', 'Python certificate', 'Completed "Introduction to Python Programming" from Bohubrihi.'],
       ['Oct 2026', 'Software Support Intern', 'Joined MySolution as a Software Support Intern, helping customers with a cloud-based software product.'],
@@ -41,7 +43,7 @@ export const T = {
     skillsTitle: 'Skills', skillsSub: "What I can do today, and what I'm learning next.",
     toolsTitle: 'Tools I use', tools: ['Git', 'GitHub', 'Vercel', 'Android WebView', 'IndexedDB'],
     skillGroups: [
-      { title: 'Confident', skills: ['HTML', 'CSS', 'Python', 'Microsoft Office'] },
+      { title: 'Confident', skills: ['HTML', 'CSS', 'Bootstrap', 'Python', 'Microsoft Office'] },
       { title: 'Learning', skills: ['JavaScript', 'React', 'Node.js', 'Express.js', 'MongoDB'] },
       { title: 'Professional', skills: ['Problem Solving', 'Troubleshooting', 'Customer Support'] },
     ],
@@ -98,6 +100,8 @@ export const T = {
     journey: [
       ['2022', 'SSC (ভোকেশনাল) শেষ', 'গাজীপুর সরকারি টেকনিক্যাল স্কুল অ্যান্ড কলেজ থেকে GPA 4.79 নিয়ে SSC (ভোকেশনাল) শেষ করি।'],
       ['2022', 'KIPI-তে পড়াশোনা শুরু', 'কিশোরগঞ্জ সরকারি পলিটেকনিক ইনস্টিটিউটে কম্পিউটার সায়েন্স অ্যান্ড টেকনোলজি বিভাগে পড়া শুরু করি।'],
+      ['৩য় সেমিস্টার', 'HTML, CSS ও Bootstrap শেখা', 'KIPI-তে ওয়েব ডেভেলপমেন্টে আমার প্রথম পা — ওয়েব পেজ কীভাবে বানানো হয় আর সাজানো হয়, তা শিখি।'],
+      ['৪র্থ সেমিস্টার', 'আমার প্রথম ওয়েবসাইট তৈরি', 'নিখুঁত ছিল না, কিন্তু শেষ করতে পেরে খুব খুশি হয়েছিলাম — তখন ওটাই আমার কাছে অনেক বড় অর্জন মনে হয়েছিল।'],
       ['মার্চ 2023', 'প্রথম রক্তদান', 'প্রথমবার রক্ত দিই — তারপর থেকে এখন পর্যন্ত মোট 11 বার।'],
       ['সেপ্টেম্বর 2023', 'Python সার্টিফিকেট', 'Bohubrihi থেকে "Introduction to Python Programming" কোর্স শেষ করি।'],
       ['অক্টোবর 2026', 'সফটওয়্যার সাপোর্ট ইন্টার্ন', 'MySolution-এ সফটওয়্যার সাপোর্ট ইন্টার্ন হিসেবে যোগ দিই; ক্লাউড-ভিত্তিক সফটওয়্যার নিয়ে কাস্টমারদের সাহায্য করি।'],
@@ -106,7 +110,7 @@ export const T = {
     skillsTitle: 'দক্ষতা', skillsSub: 'আজ যা পারি, আর যা শিখছি।',
     toolsTitle: 'যেসব টুল ব্যবহার করি', tools: ['Git', 'GitHub', 'Vercel', 'Android WebView', 'IndexedDB'],
     skillGroups: [
-      { title: 'আত্মবিশ্বাসী', skills: ['HTML', 'CSS', 'Python', 'Microsoft Office'] },
+      { title: 'আত্মবিশ্বাসী', skills: ['HTML', 'CSS', 'Bootstrap', 'Python', 'Microsoft Office'] },
       { title: 'শিখছি', skills: ['JavaScript', 'React', 'Node.js', 'Express.js', 'MongoDB'] },
       { title: 'পেশাগত', skills: ['সমস্যা সমাধান', 'ট্রাবলশুটিং', 'কাস্টমার সাপোর্ট'] },
     ],

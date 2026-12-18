@@ -479,7 +479,7 @@ export default function App() {
           <div className="marquee-track items-center gap-8 pr-8">
             {[0, 1].map((dup) => (
               <div key={dup} aria-hidden={dup === 1} className="flex shrink-0 items-center gap-8">
-                {['HTML', 'CSS', 'JavaScript', 'React', 'Node.js', 'Express.js', 'MongoDB', 'Python', 'Tailwind CSS', 'Problem Solving', 'Troubleshooting', 'Customer Support'].map((s) => (
+                {['HTML', 'CSS', 'Bootstrap', 'JavaScript', 'React', 'Node.js', 'Express.js', 'MongoDB', 'Python', 'Tailwind CSS', 'Problem Solving', 'Troubleshooting', 'Customer Support'].map((s) => (
                   <span key={s} className="flex items-center gap-8 whitespace-nowrap font-display text-[13px] font-semibold uppercase tracking-[0.18em] text-slate-300/90">
                     {s}<span className="text-slate-500">·</span>
                   </span>
