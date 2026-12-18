@@ -6,6 +6,9 @@ const GITHUB = 'https://github.com/shabbermollah'
 const EMAIL = 'mdshabbermollah@gmail.com'
 const CV = '/Shabber-Mollah-CV.pdf'
 const WHATSAPP = 'https://wa.me/8801911804784'
+const FACEBOOK = 'https://www.facebook.com/shabber.mollah'
+const INSTAGRAM = 'https://www.instagram.com/justt_shabber'
+const THREADS = 'https://www.threads.net/@justt_shabber'
 const NAV = ['home', 'about', 'journey', 'skills', 'projects', 'experience', 'contact']
 
 const card = 'wow-card wow-card-hover rounded-3xl'
@@ -700,9 +703,12 @@ export default function App() {
                       <p className="break-all rounded-xl border border-dashed border-brand-300 bg-brand-50 px-3 py-2 font-mono text-[11px] font-semibold text-brand-700 dark:border-brand-500/40 dark:bg-brand-500/10 dark:text-brand-200">{desc.split('·').slice(1).join('·').trim()}</p>
                     </div>
                   ) : (
-                    <span className={`relative mt-4 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-extrabold text-white shadow-md ${inProgress ? 'bg-gradient-to-r from-brand-600 to-cyan-500 shadow-brand-500/40' : 'bg-gradient-to-r from-emerald-500 to-teal-400 shadow-emerald-500/40'}`}>
-                      {inProgress ? <span className="ping-dot relative h-2 w-2 rounded-full bg-white" /> : null}{desc}
-                    </span>
+                    <div className="relative mt-4">
+                      <span className={`inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-extrabold text-white shadow-md ${inProgress ? 'bg-gradient-to-r from-brand-600 to-cyan-500 shadow-brand-500/40' : 'bg-gradient-to-r from-emerald-500 to-teal-400 shadow-emerald-500/40'}`}>
+                        {inProgress ? <span className="ping-dot relative h-2 w-2 rounded-full bg-white" /> : null}{desc.split('·')[0].trim()}
+                      </span>
+                      {desc.includes('·') ? <p className="mx-auto mt-3 max-w-xs text-sm font-semibold leading-relaxed text-slate-500 dark:text-slate-400">{desc.split('·').slice(1).join('·').trim()}</p> : null}
+                    </div>
                   )}
                 </div>
               </Reveal>
@@ -727,7 +733,7 @@ export default function App() {
                       <Icon name={blood ? 'heart' : 'flag'} size={30} />
                     </span>
                     <p className="mt-6 font-display text-2xl font-extrabold leading-snug">{name}</p>
-                    <p className="mt-2.5 text-base font-semibold text-white/85">{desc}</p>
+                    <p className="mt-2.5 whitespace-pre-line text-base font-semibold leading-relaxed text-white/85">{desc}</p>
                   </div>
                 </div>
               </Reveal>
@@ -777,6 +783,21 @@ export default function App() {
                   <span className="mt-2.5 block font-display font-extrabold">{t.downloadCv}</span>
                 </a>
               </div>
+              <p className="mt-8 text-center text-xs font-extrabold uppercase tracking-[0.22em] text-slate-400">{t.followMe}</p>
+              <div className="mt-3 grid grid-cols-3 gap-4">
+                <a href={FACEBOOK} target="_blank" rel="noreferrer" aria-label="Facebook" className="group rounded-[1.6rem] bg-gradient-to-br from-blue-700 to-blue-500 p-5 text-center text-white shadow-[0_18px_42px_rgba(29,78,216,0.45)] transition-all hover:-translate-y-1.5 hover:shadow-[0_24px_54px_rgba(59,130,246,0.6)]">
+                  <svg className="mx-auto transition-transform group-hover:scale-110" width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21.9v-7.4h2.5l.4-2.9h-2.9V9.7c0-.8.2-1.4 1.5-1.4h1.5V5.7c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2H7.8v2.9h2.5v7.4a10 10 0 0 0 3.2 0z"/></svg>
+                  <span className="mt-2.5 block font-display text-sm font-extrabold sm:text-base">Facebook</span>
+                </a>
+                <a href={INSTAGRAM} target="_blank" rel="noreferrer" aria-label="Instagram" className="group rounded-[1.6rem] bg-gradient-to-br from-fuchsia-600 via-pink-500 to-amber-400 p-5 text-center text-white shadow-[0_18px_42px_rgba(219,39,119,0.45)] transition-all hover:-translate-y-1.5 hover:shadow-[0_24px_54px_rgba(236,72,153,0.6)]">
+                  <svg className="mx-auto transition-transform group-hover:scale-110" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.6" fill="currentColor" stroke="none"/></svg>
+                  <span className="mt-2.5 block font-display text-sm font-extrabold sm:text-base">Instagram</span>
+                </a>
+                <a href={THREADS} target="_blank" rel="noreferrer" aria-label="Threads" className="group rounded-[1.6rem] border border-white/20 bg-gradient-to-br from-slate-800 to-slate-950 p-5 text-center text-white shadow-[0_18px_42px_rgba(0,0,0,0.5)] transition-all hover:-translate-y-1.5 hover:shadow-[0_24px_54px_rgba(100,116,139,0.55)]">
+                  <span className="mx-auto flex h-[30px] items-center justify-center font-display text-[26px] font-extrabold leading-none transition-transform group-hover:scale-110" aria-hidden="true">@</span>
+                  <span className="mt-2.5 block font-display text-sm font-extrabold sm:text-base">Threads</span>
+                </a>
+              </div>
               <p className="mt-5 text-center text-sm font-semibold text-slate-400">{t.cvUpdated}</p>
             </div>
           </Reveal>
@@ -804,6 +825,9 @@ export default function App() {
             <a href={LINKEDIN} target="_blank" rel="noreferrer" className="transition-colors hover:text-cyan-300">LinkedIn</a>
             <a href={GITHUB} target="_blank" rel="noreferrer" className="transition-colors hover:text-cyan-300">GitHub</a>
             <a href={WHATSAPP} target="_blank" rel="noreferrer" className="transition-colors hover:text-emerald-300">{t.whatsapp}</a>
+            <a href={FACEBOOK} target="_blank" rel="noreferrer" className="transition-colors hover:text-blue-300">Facebook</a>
+            <a href={INSTAGRAM} target="_blank" rel="noreferrer" className="transition-colors hover:text-pink-300">Instagram</a>
+            <a href={THREADS} target="_blank" rel="noreferrer" className="transition-colors hover:text-slate-100">Threads</a>
             <a href={`mailto:${EMAIL}`} className="break-all transition-colors hover:text-cyan-300">{EMAIL}</a>
           </div>
           <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-center text-sm sm:flex-row sm:text-left">
