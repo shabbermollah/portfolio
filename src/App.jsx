@@ -246,7 +246,7 @@ function ContactForm({ t }) {
       })
       const data = await res.json().catch(() => ({}))
       if (res.ok && data.ok) setStatus('success')
-      else if (data.code === 'not_configured') setStatus('fallback')
+      else if (data.code === 'not_configured' || data.code === 'send_failed') setStatus('fallback')
       else setStatus('error')
     } catch {
       setStatus('fallback')
