@@ -65,18 +65,17 @@ function Reveal({ children, className = '', delay = 0 }) {
   useEffect(() => {
     const el = ref.current
     if (!el || alwaysVisible) return
-    // Symmetric replay: fade in when the element enters the middle band of
-    // the viewport, fade back out (reverse) when it leaves it — in both
-    // scroll directions, so scrolling back up visibly reverses the motion.
+    // One-shot: animate in once when the element enters the viewport,
+    // then stay visible (no reverse/replay on scroll).
     const o = new IntersectionObserver(([e]) => {
-      setVisible(e.isIntersecting)
-    }, { rootMargin: '-15% 0px -15% 0px', threshold: 0 })
+      if (e.isIntersecting) { setVisible(true); o.disconnect() }
+    }, { threshold: 0.1 })
     o.observe(el)
     return () => o.disconnect()
   }, [alwaysVisible])
   return (
-    <div ref={ref} style={{ transitionDelay: visible ? `${delay}ms` : '0ms' }}
-      className={`${className} transition-[opacity,transform] duration-500 ease-out ${visible ? 'is-visible translate-y-0 opacity-100' : 'translate-y-6 opacity-0'}`}>
+    <div ref={ref} style={{ transitionDelay: `${delay}ms` }}
+      className={`${className} transition-[opacity,transform] duration-700 ease-out ${visible ? 'is-visible translate-y-0 opacity-100' : 'translate-y-6 opacity-0'}`}>
       {children}
     </div>
   )
