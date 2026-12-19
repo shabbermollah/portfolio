@@ -370,7 +370,7 @@ function CoachTour({ step, rect, onNext, onBack, onClose }) {
   const vw = window.innerWidth
   const vh = window.innerHeight
   const cardW = Math.min(320, vw - 24)
-  const cardH = 292
+  const cardH = 352
   // below target if it fits, above if that fits, else pinned to viewport bottom
   const placement = rect.bottom + 18 + cardH < vh ? 'below'
     : rect.top - 18 - cardH > 72 ? 'above' : 'bottom'
@@ -410,27 +410,29 @@ function CoachTour({ step, rect, onNext, onBack, onClose }) {
           <p className="mt-2 text-sm leading-relaxed text-slate-200">{info.bodyEn}</p>
           <p className="mt-1 text-sm leading-relaxed text-slate-300">{info.bodyBn}</p>
         </div>
-        <div className="mt-4 flex flex-col gap-2.5">
-          <div className="flex gap-1.5" aria-hidden="true">
-            {TOUR_STEPS.map((_, i) => (
-              <span key={i} className={`h-2 rounded-full transition-all ${i === step ? 'w-6 bg-brand-400' : 'w-2 bg-white/25'}`} />
-            ))}
-          </div>
-          <div className="flex items-center justify-end gap-1">
-            {step > 0 && (
-              <button type="button" onClick={onBack}
-                className="min-h-11 whitespace-nowrap rounded-full px-3 py-2 text-sm font-bold text-slate-300 transition-colors hover:text-white">
-                Back · পিছনে
-              </button>
-            )}
+        <div className="mt-4 flex flex-col gap-1">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex shrink-0 gap-1.5" aria-hidden="true">
+              {TOUR_STEPS.map((_, i) => (
+                <span key={i} className={`h-2 rounded-full transition-all ${i === step ? 'w-6 bg-brand-400' : 'w-2 bg-white/25'}`} />
+              ))}
+            </div>
             {!last && (
               <button type="button" onClick={onClose}
-                className="min-h-11 whitespace-nowrap rounded-full px-3 py-2 text-sm font-bold text-slate-300 transition-colors hover:text-white">
+                className="-mr-2 min-h-11 whitespace-nowrap rounded-full px-2 py-2 text-[13px] font-bold text-slate-300 transition-colors hover:text-white">
                 Skip · বাদ দিন
               </button>
             )}
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            {step > 0 ? (
+              <button type="button" onClick={onBack}
+                className="-ml-2 min-h-11 whitespace-nowrap rounded-full px-2 py-2 text-[13px] font-bold text-slate-300 transition-colors hover:text-white">
+                Back · পিছনে
+              </button>
+            ) : <span aria-hidden="true" />}
             <button type="button" ref={nextRef} onClick={last ? onClose : onNext}
-              className="min-h-11 whitespace-nowrap rounded-full bg-brand-600 px-5 py-2 text-sm font-extrabold text-white transition-colors hover:bg-brand-500">
+              className="min-h-11 whitespace-nowrap rounded-full bg-brand-600 px-4 py-2 text-sm font-extrabold text-white transition-colors hover:bg-brand-500">
               {last ? 'Got it · বুঝেছি' : 'Next · পরবর্তী'}
             </button>
           </div>
