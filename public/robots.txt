@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://shabbermollah.vercel.app/sitemap.xml
