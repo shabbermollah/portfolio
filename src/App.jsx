@@ -76,7 +76,7 @@ function Reveal({ children, className = '', delay = 0 }) {
   }, [alwaysVisible])
   return (
     <div ref={ref} style={{ transitionDelay: visible ? `${delay}ms` : '0ms' }}
-      className={`${className} transition-all duration-700 ease-out ${visible ? 'is-visible translate-y-0 opacity-100' : 'translate-y-6 opacity-0'}`}>
+      className={`${className} transition-[opacity,transform] duration-500 ease-out ${visible ? 'is-visible translate-y-0 opacity-100' : 'translate-y-6 opacity-0'}`}>
       {children}
     </div>
   )
@@ -98,13 +98,21 @@ function SectionHeading({ title, subtitle, eyebrow, dark = false }) {
 }
 
 function ScrollProgress() {
-  const [p, setP] = useState(0)
+  const barRef = useRef(null)
   useEffect(() => {
-    const on = () => { const el = document.documentElement; const total = el.scrollHeight - el.clientHeight; setP(total > 0 ? (el.scrollTop / total) * 100 : 0) }
-    on(); window.addEventListener('scroll', on, { passive: true })
+    let ticking = false
+    const update = () => {
+      ticking = false
+      const el = document.documentElement
+      const total = el.scrollHeight - el.clientHeight
+      const p = total > 0 ? el.scrollTop / total : 0
+      if (barRef.current) barRef.current.style.transform = `scaleX(${p})`
+    }
+    const on = () => { if (!ticking) { ticking = true; requestAnimationFrame(update) } }
+    update(); window.addEventListener('scroll', on, { passive: true })
     return () => window.removeEventListener('scroll', on)
   }, [])
-  return <div aria-hidden="true" className="fixed left-0 top-0 z-[60] h-1 w-full bg-transparent"><div className="h-full bg-brand-500 transition-[width] duration-100" style={{ width: `${p}%` }} /></div>
+  return <div aria-hidden="true" className="fixed left-0 top-0 z-[60] h-1 w-full bg-transparent"><div ref={barRef} className="h-full w-full origin-left bg-brand-500" style={{ transform: 'scaleX(0)' }} /></div>
 }
 
 const BHAI_BON_SCREENS = [
@@ -133,7 +141,7 @@ function ProjectVisual({ kind, demoLabel, appScreensLabel, appScreenAlt, gallery
       <div className="group/visual relative overflow-hidden rounded-2xl border border-slate-300/60 bg-slate-950 shadow-[0_10px_28px_rgba(15,23,42,0.25)] dark:border-white/15">
         <img src={BHAI_BON_SCREENS[0]} alt={appScreenAlt} loading="lazy" decoding="async" width={780} height={1688}
           className="h-52 w-full object-cover object-top transition-transform duration-500 group-hover/visual:scale-[1.03] sm:h-56" />
-        <span className="absolute right-3 top-3 z-10 whitespace-nowrap rounded-full bg-slate-950/85 px-2.5 py-1 text-[10px] font-semibold text-white backdrop-blur">{appScreensLabel}</span>
+        <span className="absolute right-3 top-3 z-10 whitespace-nowrap rounded-full bg-slate-950/85 px-2.5 py-1 text-[10px] font-semibold text-white">{appScreensLabel}</span>
       </div>
     )
   }
@@ -238,7 +246,7 @@ function ContactForm({ t }) {
   const [fields, setFields] = useState({ name: '', email: '', subject: '', message: '', company: '' })
   const [status, setStatus] = useState('idle') // idle | sending | success | fallback | error
   const set = (k) => (e) => setFields({ ...fields, [k]: e.target.value })
-  const inputCls = 'min-h-12 w-full rounded-2xl border border-white/20 bg-white/[0.08] px-4 py-3.5 text-base text-white placeholder-slate-300 backdrop-blur transition-all focus:border-brand-300 focus:bg-white/[0.12] focus:outline-none focus:ring-4 focus:ring-brand-400/25'
+  const inputCls = 'min-h-12 w-full rounded-2xl border border-white/20 bg-white/[0.08] px-4 py-3.5 text-base text-white placeholder-slate-300 transition-all focus:border-brand-300 focus:bg-white/[0.12] focus:outline-none focus:ring-4 focus:ring-brand-400/25'
   const labelCls = 'mb-1.5 block text-left text-sm font-bold text-slate-200'
   const waLink = `${WHATSAPP}?text=${encodeURIComponent(`Hello Shabber, I'm ${fields.name}.\nSubject: ${fields.subject}\n\n${fields.message}\n\n— ${fields.email}`)}`
 
@@ -300,7 +308,7 @@ function ContactForm({ t }) {
         {status === 'sending' ? t.form.sending : t.form.send}
       </button>
       {status === 'fallback' && (
-        <div className="relative mt-5 rounded-2xl border border-amber-300/50 bg-amber-400/10 p-4 backdrop-blur" role="status">
+        <div className="relative mt-5 rounded-2xl border border-amber-300/50 bg-amber-400/10 p-4" role="status">
           <p className="text-sm leading-relaxed text-amber-100">{t.form.fallback}</p>
           <a href={waLink} target="_blank" rel="noreferrer" className="mt-3 inline-flex min-h-11 items-center rounded-full bg-emerald-700 px-5 py-2.5 text-sm font-extrabold text-white transition-all hover:bg-emerald-600">{t.form.sendWhatsApp}</a>
         </div>
@@ -377,7 +385,7 @@ export default function App() {
     <div className="min-h-screen bg-[#eef0f4] font-body text-slate-800 antialiased dark:bg-slate-950 dark:text-slate-200">
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[80] focus:rounded-full focus:bg-brand-600 focus:px-5 focus:py-3 focus:font-bold focus:text-white">{t.skipToContent}</a>
       <ScrollProgress />
-      <header className="sticky top-0 z-50 border-b border-white/10 bg-[#0a101f]/92 shadow-[0_6px_24px_rgba(2,6,23,0.3)] backdrop-blur-xl">
+      <header className="sticky top-0 z-50 border-b border-white/10 bg-[#0a101f]/95 shadow-[0_6px_24px_rgba(2,6,23,0.3)]">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-5 sm:px-8 md:h-20">
           <a href="#home" className="flex min-h-11 shrink-0 items-center gap-2 font-display text-lg font-bold text-white">
             <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-brand-600">S</span>
@@ -462,11 +470,11 @@ export default function App() {
           {/* right: photo with layered frames + floating glass cards */}
           <div className="relative mx-auto w-full max-w-[320px] animate-fade-up px-6 py-6 sm:max-w-[380px] lg:max-w-[405px]" style={{ animationDelay: '250ms' }}>
             <div className="absolute left-1/2 top-1/2 h-[26rem] w-[26rem] -translate-x-1/2 -translate-y-1/2">
-              <div className="h-full w-full animate-spin-slow rounded-full bg-brand-600/25 blur-3xl" />
+              <div className="photo-glow h-full w-full rounded-full" />
             </div>
             <div className="absolute inset-x-10 inset-y-4 rotate-3 rounded-[2.2rem] bg-brand-500/15" aria-hidden="true" />
             <div className="absolute inset-x-10 inset-y-4 -rotate-2 rounded-[2.2rem] border border-white/15" aria-hidden="true" />
-            <div className="relative animate-float rounded-[2.2rem] border border-white/20 p-[3px] shadow-[0_20px_48px_rgba(2,6,23,0.45)]">
+            <div className="relative animate-float rounded-[2.2rem] [will-change:transform] border border-white/20 p-[3px] shadow-[0_20px_48px_rgba(2,6,23,0.45)]">
               <div className="relative overflow-hidden rounded-[2.05rem]">
                 <img src="/shabber.jpg" alt={t.photoAlt} width={760} height={1013} fetchPriority="high" decoding="async" className="aspect-[4/5] w-full object-cover object-top" />
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070d1a]/80 via-transparent to-transparent" />
@@ -509,7 +517,7 @@ export default function App() {
         </a>
 
         {/* skills marquee */}
-        <div aria-hidden="true" className="marquee-wrap relative overflow-hidden border-y border-white/10 bg-white/[0.04] py-4 backdrop-blur">
+        <div aria-hidden="true" className="marquee-wrap relative overflow-hidden border-y border-white/10 bg-white/[0.04] py-4">
           <div className="marquee-track items-center gap-8 pr-8">
             {[0, 1].map((dup) => (
               <div key={dup} aria-hidden={dup === 1} className="flex shrink-0 items-center gap-8">
@@ -577,7 +585,7 @@ export default function App() {
               </h3>
               <dl className="relative mt-7 space-y-5">
                 {t.facts.map(([k, v], i) => (
-                  <div key={k} className="flex gap-4 rounded-2xl border border-white/12 bg-white/[0.06] p-4 backdrop-blur transition-colors hover:bg-white/[0.1]">
+                  <div key={k} className="flex gap-4 rounded-2xl border border-white/12 bg-white/[0.06] p-4 transition-colors hover:bg-white/[0.1]">
                     <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-white/12 bg-white/[0.07] text-slate-200">
                       <Icon name={['briefcase', 'school', 'globe', 'heart'][i]} size={19} />
                     </span>
@@ -741,7 +749,7 @@ export default function App() {
                 <p className="mt-5 text-base leading-relaxed text-slate-200 sm:text-lg">{t.jobDesc}</p>
                 <div className="mt-6 flex flex-wrap gap-2.5">
                   {(lang === 'bn' ? ['সমস্যা সমাধান', 'ট্রাবলশুটিং', 'কাস্টমার সাপোর্ট', 'ডেভেলপমেন্ট'] : ['Problem Solving', 'Troubleshooting', 'Customer Support', 'Development']).map((chip) => (
-                    <span key={chip} className="rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-bold text-white backdrop-blur">{chip}</span>
+                    <span key={chip} className="rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-bold text-white">{chip}</span>
                   ))}
                 </div>
               </div>
@@ -817,7 +825,7 @@ export default function App() {
                   <div className="hero-grid-bg pointer-events-none absolute inset-0" aria-hidden="true" />
                   <span className="pointer-events-none absolute -bottom-8 -right-3 select-none font-display text-[7.5rem] font-extrabold leading-none text-white/15" aria-hidden="true">{blood ? '11×' : 'RR'}</span>
                   <div className="relative">
-                    <span className="flex h-16 w-16 items-center justify-center rounded-[1.3rem] border border-white/20 bg-white/10 backdrop-blur transition-transform duration-300 group-hover:scale-105">
+                    <span className="flex h-16 w-16 items-center justify-center rounded-[1.3rem] border border-white/20 bg-white/10 transition-transform duration-300 group-hover:scale-105">
                       <Icon name={blood ? 'heart' : 'flag'} size={30} />
                     </span>
                     <p className="mt-6 font-display text-2xl font-extrabold leading-snug">{name}</p>
@@ -907,7 +915,7 @@ export default function App() {
           </div>
           <nav className="mt-9 flex flex-wrap justify-center gap-2.5" aria-label={t.quickLinks}>
             {NAV.map((k) => (
-              <a key={k} href={`#${k}`} className="inline-flex min-h-11 items-center rounded-full border border-white/15 bg-white/[0.06] px-4 py-2 text-sm font-bold text-slate-200 backdrop-blur transition-all hover:-translate-y-0.5 hover:border-brand-300 hover:text-white">{t.nav[k]}</a>
+              <a key={k} href={`#${k}`} className="inline-flex min-h-11 items-center rounded-full border border-white/15 bg-white/[0.06] px-4 py-2 text-sm font-bold text-slate-200 transition-all hover:-translate-y-0.5 hover:border-brand-300 hover:text-white">{t.nav[k]}</a>
             ))}
           </nav>
           <div className="mt-6 flex flex-wrap justify-center gap-x-7 gap-y-2.5 text-sm font-bold">

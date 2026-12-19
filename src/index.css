@@ -133,7 +133,7 @@
   mask-image: radial-gradient(ellipse 90% 80% at 50% 40%, black 30%, transparent 78%);
   -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 40%, black 30%, transparent 78%);
 }
-.hero-aurora { animation: aurora 32s ease-in-out infinite; opacity: 0.22; will-change: transform, opacity; }
+.hero-aurora { animation: aurora 32s ease-in-out infinite; opacity: 0.22; filter: none !important; background: radial-gradient(closest-side, rgba(108,92,231,0.30) 0%, rgba(108,92,231,0) 100%) !important; }
 .float-card { animation: float-card 8s ease-in-out infinite; will-change: transform; }
 .ping-dot::after {
   content: "";
@@ -153,8 +153,8 @@
 .glass-card {
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.16);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   box-shadow: 0 8px 24px rgba(2, 6, 23, 0.28);
 }
 
@@ -209,7 +209,8 @@
 .dark .dot-grid, .section-deep .dot-grid {
   background-image: radial-gradient(rgba(148, 163, 184, 0.12) 1.1px, transparent 1.1px);
 }
-.orb { position: absolute; border-radius: 9999px; filter: blur(90px); opacity: 0.16; pointer-events: none; animation: orb-drift 22s ease-in-out infinite; }
+.orb { position: absolute; border-radius: 9999px; pointer-events: none; background: radial-gradient(closest-side, rgba(108,92,231,0.14) 0%, rgba(108,92,231,0) 100%) !important; }
+.photo-glow { background: radial-gradient(closest-side, rgba(108,92,231,0.32) 0%, rgba(108,92,231,0) 100%); }
 .wow-card {
   position: relative;
   border: 1px solid #dde1e8;
