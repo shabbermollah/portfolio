@@ -75,7 +75,7 @@ function Reveal({ children, className = '', delay = 0 }) {
   }, [alwaysVisible])
   return (
     <div ref={ref} style={{ transitionDelay: `${delay}ms` }}
-      className={`${className} transition-[opacity,transform] duration-700 ease-out ${visible ? 'is-visible translate-y-0 opacity-100' : 'translate-y-6 opacity-0'}`}>
+      className={`${className} transition-all duration-700 ease-out ${visible ? 'is-visible translate-y-0 opacity-100' : 'translate-y-6 opacity-0'}`}>
       {children}
     </div>
   )
@@ -97,21 +97,27 @@ function SectionHeading({ title, subtitle, eyebrow, dark = false }) {
 }
 
 function ScrollProgress() {
-  const barRef = useRef(null)
+  const [progress, setProgress] = useState(0)
+
   useEffect(() => {
-    let ticking = false
-    const update = () => {
-      ticking = false
+    const onScroll = () => {
       const el = document.documentElement
       const total = el.scrollHeight - el.clientHeight
-      const p = total > 0 ? el.scrollTop / total : 0
-      if (barRef.current) barRef.current.style.transform = `scaleX(${p})`
+      setProgress(total > 0 ? (el.scrollTop / total) * 100 : 0)
     }
-    const on = () => { if (!ticking) { ticking = true; requestAnimationFrame(update) } }
-    update(); window.addEventListener('scroll', on, { passive: true })
-    return () => window.removeEventListener('scroll', on)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
   }, [])
-  return <div aria-hidden="true" className="fixed left-0 top-0 z-[60] h-1 w-full bg-transparent"><div ref={barRef} className="h-full w-full origin-left bg-brand-500" style={{ transform: 'scaleX(0)' }} /></div>
+
+  return (
+    <div aria-hidden="true" className="fixed left-0 top-0 z-[60] h-1 w-full">
+      <div
+        className="h-full bg-brand-500 transition-[width] duration-100"
+        style={{ width: `${progress}%` }}
+      />
+    </div>
+  )
 }
 
 const BHAI_BON_SCREENS = [
@@ -245,7 +251,7 @@ function ContactForm({ t }) {
   const [fields, setFields] = useState({ name: '', email: '', subject: '', message: '', company: '' })
   const [status, setStatus] = useState('idle') // idle | sending | success | fallback | error
   const set = (k) => (e) => setFields({ ...fields, [k]: e.target.value })
-  const inputCls = 'min-h-12 w-full rounded-2xl border border-white/20 bg-white/[0.08] px-4 py-3.5 text-base text-white placeholder-slate-300 transition-all focus:border-brand-300 focus:bg-white/[0.12] focus:outline-none focus:ring-4 focus:ring-brand-400/25'
+  const inputCls = 'min-h-12 w-full rounded-2xl border border-white/20 bg-white/[0.08] px-4 py-3.5 text-base text-white placeholder-slate-300 backdrop-blur-md transition-all focus:border-brand-300 focus:bg-white/[0.12] focus:outline-none focus:ring-4 focus:ring-brand-400/25'
   const labelCls = 'mb-1.5 block text-left text-sm font-bold text-slate-200'
   const waLink = `${WHATSAPP}?text=${encodeURIComponent(`Hello Shabber, I'm ${fields.name}.\nSubject: ${fields.subject}\n\n${fields.message}\n\n— ${fields.email}`)}`
 
@@ -384,7 +390,7 @@ export default function App() {
     <div className="min-h-screen bg-[#eef0f4] font-body text-slate-800 antialiased dark:bg-slate-950 dark:text-slate-200">
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[80] focus:rounded-full focus:bg-brand-600 focus:px-5 focus:py-3 focus:font-bold focus:text-white">{t.skipToContent}</a>
       <ScrollProgress />
-      <header className="sticky top-0 z-50 border-b border-white/10 bg-[#0a101f]/95 shadow-[0_6px_24px_rgba(2,6,23,0.3)]">
+      <header className="sticky top-0 z-50 border-b border-white/10 bg-[#0a101f]/92 backdrop-blur-xl shadow-[0_6px_24px_rgba(2,6,23,0.3)]">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-5 sm:px-8 md:h-20">
           <a href="#home" className="flex min-h-11 shrink-0 items-center gap-2 font-display text-lg font-bold text-white">
             <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-brand-600">S</span>
@@ -469,11 +475,11 @@ export default function App() {
           {/* right: photo with layered frames + floating glass cards */}
           <div className="relative mx-auto w-full max-w-[320px] animate-fade-up px-6 py-6 sm:max-w-[380px] lg:max-w-[405px]" style={{ animationDelay: '250ms' }}>
             <div className="absolute left-1/2 top-1/2 h-[26rem] w-[26rem] -translate-x-1/2 -translate-y-1/2">
-              <div className="photo-glow h-full w-full rounded-full" />
+              <div className="photo-glow h-full w-full animate-spin-slow rounded-full blur-3xl" />
             </div>
             <div className="absolute inset-x-10 inset-y-4 rotate-3 rounded-[2.2rem] bg-brand-500/15" aria-hidden="true" />
             <div className="absolute inset-x-10 inset-y-4 -rotate-2 rounded-[2.2rem] border border-white/15" aria-hidden="true" />
-            <div className="relative animate-float rounded-[2.2rem] [will-change:transform] border border-white/20 p-[3px] shadow-[0_20px_48px_rgba(2,6,23,0.45)]">
+            <div className="relative animate-float rounded-[2.2rem] border border-white/20 p-[3px] shadow-[0_20px_48px_rgba(2,6,23,0.45)]">
               <div className="relative overflow-hidden rounded-[2.05rem]">
                 <img src="/shabber.jpg" alt={t.photoAlt} width={760} height={1013} fetchPriority="high" decoding="async" className="aspect-[4/5] w-full object-cover object-top" />
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070d1a]/80 via-transparent to-transparent" />
@@ -516,7 +522,7 @@ export default function App() {
         </a>
 
         {/* skills marquee */}
-        <div aria-hidden="true" className="marquee-wrap relative overflow-hidden border-y border-white/10 bg-white/[0.04] py-4">
+        <div aria-hidden="true" className="marquee-wrap relative overflow-hidden border-y border-white/10 bg-white/[0.04] py-4 backdrop-blur-md">
           <div className="marquee-track items-center gap-8 pr-8">
             {[0, 1].map((dup) => (
               <div key={dup} aria-hidden={dup === 1} className="flex shrink-0 items-center gap-8">
@@ -569,7 +575,7 @@ export default function App() {
               </div>
               <div className="relative mt-8 flex flex-wrap justify-center gap-2.5 md:justify-start">
                 {['MySolution', 'C# backend', 'React', 'Node.js', 'RunRise Nation', '11× Blood Donor'].map((chip) => (
-                  <span key={chip} className="rounded-full border border-slate-300 bg-white/50 px-4 py-1.5 text-sm font-bold text-slate-700 dark:border-white/10 dark:bg-white/5 dark:text-slate-200">{chip}</span>
+                  <span key={chip} className="rounded-full border border-slate-300 bg-white/50 px-4 py-1.5 backdrop-blur-sm text-sm font-bold text-slate-700 dark:border-white/10 dark:bg-white/5 dark:text-slate-200">{chip}</span>
                 ))}
               </div>
             </div>
@@ -663,7 +669,7 @@ export default function App() {
                   </div>
                   <div className="relative mt-6 flex flex-wrap gap-2.5">
                     {g.skills.map((skill) => (
-                      <span key={skill} className={`cursor-default rounded-full border border-slate-300 bg-white/50 px-4 py-2 text-sm font-bold text-slate-700 dark:border-white/10 dark:bg-white/5 dark:text-slate-200`}>{skill}</span>
+                      <span key={skill} className={`pill-glow cursor-default rounded-full border border-slate-300 bg-white/50 px-4 py-2 backdrop-blur-sm text-sm font-bold text-slate-700 dark:border-white/10 dark:bg-white/5 dark:text-slate-200`}>{skill}</span>
                     ))}
                   </div>
                 </div>
@@ -678,7 +684,7 @@ export default function App() {
             <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400">{t.toolsTitle}</p>
             <ul className="flex flex-wrap justify-center gap-2.5">
               {t.tools.map((tool) => (
-                <li key={tool} className="rounded-full border border-slate-300 bg-white/50 px-4 py-2 text-sm font-bold text-slate-700 dark:border-white/10 dark:bg-white/5 dark:text-slate-200">{tool}</li>
+                <li key={tool} className="pill-glow rounded-full border border-slate-300 bg-white/50 px-4 py-2 backdrop-blur-sm text-sm font-bold text-slate-700 dark:border-white/10 dark:bg-white/5 dark:text-slate-200">{tool}</li>
               ))}
             </ul>
           </div>
@@ -748,7 +754,7 @@ export default function App() {
                 <p className="mt-5 text-base leading-relaxed text-slate-200 sm:text-lg">{t.jobDesc}</p>
                 <div className="mt-6 flex flex-wrap gap-2.5">
                   {(lang === 'bn' ? ['সমস্যা সমাধান', 'ট্রাবলশুটিং', 'কাস্টমার সাপোর্ট', 'ডেভেলপমেন্ট'] : ['Problem Solving', 'Troubleshooting', 'Customer Support', 'Development']).map((chip) => (
-                    <span key={chip} className="rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-bold text-white">{chip}</span>
+                    <span key={chip} className="rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 backdrop-blur-sm text-xs font-bold text-white">{chip}</span>
                   ))}
                 </div>
               </div>

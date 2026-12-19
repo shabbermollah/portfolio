@@ -133,7 +133,7 @@
   mask-image: radial-gradient(ellipse 90% 80% at 50% 40%, black 30%, transparent 78%);
   -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 40%, black 30%, transparent 78%);
 }
-.hero-aurora { animation: aurora 32s ease-in-out infinite; opacity: 0.22; filter: none !important; background: radial-gradient(closest-side, rgba(108,92,231,0.30) 0%, rgba(108,92,231,0) 100%) !important; }
+.hero-aurora { animation: aurora 32s ease-in-out infinite; }
 .float-card { animation: float-card 8s ease-in-out infinite; will-change: transform; }
 .ping-dot::after {
   content: "";
@@ -153,8 +153,8 @@
 .glass-card {
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.16);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   box-shadow: 0 8px 24px rgba(2, 6, 23, 0.28);
 }
 
@@ -209,8 +209,8 @@
 .dark .dot-grid, .section-deep .dot-grid {
   background-image: radial-gradient(rgba(148, 163, 184, 0.12) 1.1px, transparent 1.1px);
 }
-.orb { position: absolute; border-radius: 9999px; pointer-events: none; background: radial-gradient(closest-side, rgba(108,92,231,0.14) 0%, rgba(108,92,231,0) 100%) !important; }
-.photo-glow { background: radial-gradient(closest-side, rgba(108,92,231,0.32) 0%, rgba(108,92,231,0) 100%); }
+.orb { position: absolute; border-radius: 9999px; pointer-events: none; filter: blur(90px); animation: orb-drift 16s ease-in-out infinite; }
+.photo-glow { background: conic-gradient(from 0deg, rgba(108,92,231,0.45), transparent 40%, rgba(90,63,224,0.35) 65%, transparent 85%); }
 .wow-card {
   position: relative;
   border: 1px solid #dde1e8;
@@ -241,10 +241,6 @@
   border-radius: 9999px;
   background: #6c5ce7;
   transform-origin: center;
-  transform: scaleX(0);
-}
-/* grows once when its Reveal wrapper first enters the viewport */
-.is-visible .heading-underline {
   animation: underline-grow 0.9s ease-out both;
 }
 .text-gradient { color: #5a3fe0; }
@@ -252,6 +248,8 @@
 .timeline-line { background: rgba(108, 92, 231, 0.35); }
 .glass-deep {
   background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border: 1px solid rgba(255,255,255,0.12);
   box-shadow: 0 10px 32px rgba(0,0,0,0.28);
 }
