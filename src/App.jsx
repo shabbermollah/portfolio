@@ -67,11 +67,30 @@ function Reveal({ children, className = '', delay = 0 }) {
     if (!el || alwaysVisible) return
     // One-shot: animate in once when the element enters the viewport,
     // then stay visible (no reverse/replay on scroll).
-    const o = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) { setVisible(true); o.disconnect() }
-    }, { threshold: 0.1 })
-    o.observe(el)
-    return () => o.disconnect()
+    let observer = null
+    const observe = () => {
+      observer = new IntersectionObserver(([e]) => {
+        if (e.isIntersecting) { setVisible(true); observer.disconnect() }
+      }, { threshold: 0.1 })
+      observer.observe(el)
+    }
+    observe()
+    // The first-visit tour scrolls down to Contact, which would burn the
+    // one-shot animations on the way. When the tour ends (back at top),
+    // elements below the fold reset to hidden and re-observe, so they
+    // animate fresh when the visitor scrolls to them naturally.
+    const onTourEnded = () => {
+      if (el.getBoundingClientRect().top >= window.innerHeight) {
+        setVisible(false)
+        observer.disconnect()
+        observe()
+      }
+    }
+    window.addEventListener('portfolio-tour-ended', onTourEnded)
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('portfolio-tour-ended', onTourEnded)
+    }
   }, [alwaysVisible])
   return (
     <div ref={ref} style={{ transitionDelay: `${delay}ms` }}
@@ -490,9 +509,23 @@ export default function App() {
 
   const closeTour = () => {
     setTourStep(null)
+    // Tell Reveal elements the tour is over so below-fold ones reset and
+    // animate fresh later — but only once back at the top, otherwise the
+    // smooth scroll back up would re-trigger them on the way past.
+    const announceEnd = () => window.dispatchEvent(new CustomEvent('portfolio-tour-ended'))
     if (window.scrollY > 4) {
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
       window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' })
+      if (reduced) { requestAnimationFrame(announceEnd); return }
+      const started = Date.now()
+      const waitForTop = setInterval(() => {
+        if (window.scrollY <= 4 || Date.now() - started > 2500) {
+          clearInterval(waitForTop)
+          announceEnd()
+        }
+      }, 80)
+    } else {
+      announceEnd()
     }
   }
   /* first-visit tour: show if never seen or last seen 48h+ ago */
