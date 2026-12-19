@@ -100,10 +100,37 @@ function ScrollProgress() {
   return <div aria-hidden="true" className="fixed left-0 top-0 z-[60] h-1 w-full bg-transparent"><div className="h-full bg-brand-500 transition-[width] duration-100" style={{ width: `${p}%` }} /></div>
 }
 
-/* CSS mock visuals (demo data only — no real shop/customer data) */
-function ProjectVisual({ kind, demoLabel }) {
+const BHAI_BON_SCREENS = [
+  '/projects/bhai-bon-electronics.png',
+  '/projects/bhai-bon-furniture.png',
+  '/projects/bhai-bon-entry-form.png',
+]
+
+/* Bhai Bon: real app screens with demo data. Others: CSS mock visuals (demo data only) */
+function ProjectVisual({ kind, demoLabel, appScreensLabel, appScreenAlt, gallery = false }) {
+  if (kind === 'shop') {
+    if (gallery) {
+      return (
+        <figure>
+          <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
+            {BHAI_BON_SCREENS.map((src) => (
+              <img key={src} src={src} alt={appScreenAlt} loading="lazy" decoding="async" width={780} height={1688}
+                className="aspect-[9/16] w-full rounded-xl border border-white/15 object-cover object-top shadow-[0_10px_28px_rgba(15,23,42,0.35)]" />
+            ))}
+          </div>
+          <figcaption className="mt-3 text-center text-xs font-semibold text-slate-300">{appScreensLabel}</figcaption>
+        </figure>
+      )
+    }
+    return (
+      <div className="group/visual relative overflow-hidden rounded-2xl border border-slate-300/60 bg-slate-950 shadow-[0_10px_28px_rgba(15,23,42,0.25)] dark:border-white/15">
+        <img src={BHAI_BON_SCREENS[0]} alt={appScreenAlt} loading="lazy" decoding="async" width={780} height={1688}
+          className="h-52 w-full object-cover object-top transition-transform duration-500 group-hover/visual:scale-[1.03] sm:h-56" />
+        <span className="absolute right-3 top-3 z-10 whitespace-nowrap rounded-full bg-slate-950/85 px-2.5 py-1 text-[10px] font-semibold text-white backdrop-blur">{appScreensLabel}</span>
+      </div>
+    )
+  }
   const rows = {
-    shop: { title: 'Bhai Bon — Shop App', items: [['Products', 'Electronics · Furniture'], ['Billing', 'Invoice #001'], ['Backup', 'Export / Restore']], accent: 'bg-brand-500' },
     study: { title: 'StudyFlow', items: [['Today’s plan', 'Study sessions'], ['Subjects', 'React · JavaScript'], ['Progress', 'Keep going']], accent: 'bg-brand-400' },
     repair: { title: 'Cool Care Khata', items: [['AC service', 'Job assigned'], ['Fridge repair', 'Warranty noted'], ['Cash record', 'Updated']], accent: 'bg-brand-400' },
   }[kind]
@@ -170,7 +197,7 @@ function CaseStudyModal({ project, t, lang, onClose }) {
             </div>
             <button ref={closeRef} onClick={onClose} aria-label={t.close} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/30 bg-white/10 text-lg font-bold text-white transition-all hover:rotate-90 hover:bg-white/20">✕</button>
           </div>
-          <div className="relative mt-6"><ProjectVisual kind={project.visual} demoLabel={t.demoData} /></div>
+          <div className="relative mt-6"><ProjectVisual kind={project.visual} demoLabel={t.demoData} appScreensLabel={t.appScreens} appScreenAlt={t.appScreenAlt} gallery /></div>
         </div>
         <div className="p-6 sm:p-8">
           {[[t.problem, p.problem, 'flag'], [t.built, p.built, 'spark']].map(([h, text, icon]) => (
@@ -654,7 +681,7 @@ export default function App() {
             return (
               <Reveal key={project.id} delay={i * 130} className="h-full">
                 <article className={`${card} group flex h-full flex-col p-6 sm:p-7`}>
-                  <ProjectVisual kind={project.visual} demoLabel={t.demoData} />
+                  <ProjectVisual kind={project.visual} demoLabel={t.demoData} appScreensLabel={t.appScreens} appScreenAlt={t.appScreenAlt} />
                   <div className="mt-6 flex items-start justify-between gap-3">
                     <h3 className="font-display text-xl font-extrabold leading-snug text-slate-900 dark:text-white">{p.title}</h3>
                     <span className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-extrabold text-white ${statusCls}`}>{p.status}</span>
