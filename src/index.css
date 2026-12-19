@@ -240,6 +240,10 @@
   border-radius: 9999px;
   background: #6c5ce7;
   transform-origin: center;
+  transform: scaleX(0);
+}
+/* grows each time its Reveal wrapper enters the viewport */
+.is-visible .heading-underline {
   animation: underline-grow 0.9s ease-out both;
 }
 .text-gradient { color: #5a3fe0; }
@@ -257,6 +261,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .orb, .heading-underline { animation: none !important; }
+  .heading-underline { transform: none; }
   .wow-card-hover:hover, .pill-glow:hover { transform: none; }
 }
 

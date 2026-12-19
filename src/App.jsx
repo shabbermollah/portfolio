@@ -57,19 +57,26 @@ function Section({ id, tone = 'light', children, className = '' }) {
 
 function Reveal({ children, className = '', delay = 0 }) {
   const ref = useRef(null)
-  const [visible, setVisible] = useState(() =>
+  // Reduced motion / no IntersectionObserver: always visible, never animated.
+  const [alwaysVisible] = useState(() =>
     typeof window !== 'undefined' &&
     (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches))
+  const [visible, setVisible] = useState(alwaysVisible)
   useEffect(() => {
     const el = ref.current
-    if (!el || visible) return
-    const o = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setVisible(true); o.disconnect() } }, { threshold: 0.1 })
+    if (!el || alwaysVisible) return
+    // Symmetric replay: fade in when the element enters the middle band of
+    // the viewport, fade back out (reverse) when it leaves it — in both
+    // scroll directions, so scrolling back up visibly reverses the motion.
+    const o = new IntersectionObserver(([e]) => {
+      setVisible(e.isIntersecting)
+    }, { rootMargin: '-15% 0px -15% 0px', threshold: 0 })
     o.observe(el)
     return () => o.disconnect()
-  }, [visible])
+  }, [alwaysVisible])
   return (
-    <div ref={ref} style={{ transitionDelay: `${delay}ms` }}
-      className={`${className} transition-all duration-700 ease-out ${visible ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'}`}>
+    <div ref={ref} style={{ transitionDelay: visible ? `${delay}ms` : '0ms' }}
+      className={`${className} transition-all duration-700 ease-out ${visible ? 'is-visible translate-y-0 opacity-100' : 'translate-y-6 opacity-0'}`}>
       {children}
     </div>
   )
