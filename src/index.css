@@ -316,3 +316,22 @@ h4,
 html[lang="bn"] * {
   letter-spacing: normal !important;
 }
+
+/* ---- First-visit coach-mark tour ---- */
+@keyframes tour-pulse {
+  0%, 100% { box-shadow: 0 0 0 9999px rgba(5, 8, 18, 0.72), 0 0 0 0 rgba(139, 126, 243, 0.55); }
+  50% { box-shadow: 0 0 0 9999px rgba(5, 8, 18, 0.72), 0 0 0 9px rgba(139, 126, 243, 0); }
+}
+.tour-ring {
+  border: 2.5px solid #8b7ef3;
+  animation: tour-pulse 1.8s ease-out infinite;
+  transition: left 0.35s ease, top 0.35s ease, width 0.35s ease, height 0.35s ease;
+}
+.tour-card {
+  animation: fade-up 0.35s ease-out both;
+  transition: left 0.35s ease, top 0.35s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tour-ring, .tour-card { animation: none !important; transition: none !important; }
+  .tour-ring { box-shadow: 0 0 0 9999px rgba(5, 8, 18, 0.72); }
+}

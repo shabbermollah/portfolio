@@ -282,7 +282,7 @@ function ContactForm({ t }) {
     )
   }
   return (
-    <form onSubmit={submit} aria-busy={status === 'sending'} className="glass-deep relative mx-auto w-full max-w-2xl overflow-hidden rounded-[2rem] p-6 text-left sm:p-9">
+    <form data-tour="contact-form" onSubmit={submit} aria-busy={status === 'sending'} className="glass-deep relative mx-auto w-full max-w-2xl overflow-hidden rounded-[2rem] p-6 text-left sm:p-9">
       <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-brand-600/15 blur-3xl" aria-hidden="true" />
       <h3 className="relative flex items-center justify-center gap-3 text-center font-display text-2xl font-extrabold text-white">
         <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white/10 border border-white/15"><Icon name="mail" size={20} /></span>
@@ -323,6 +323,127 @@ function ContactForm({ t }) {
   )
 }
 
+
+/* ---- First-visit coach-mark tour: theme + language toggles ----
+   Shown on first visit, then again only after 48 hours.
+   Timestamp is written as soon as the tour is displayed, so a reload
+   (even mid-tour or after skipping) does not show it again. */
+const TOUR_KEY = 'portfolio-tour-seen-at'
+const TOUR_RESHOW_MS = 48 * 60 * 60 * 1000
+const TOUR_STEPS = [
+  {
+    target: 'theme',
+    titleEn: 'Dark / light mode',
+    titleBn: 'ডার্ক / লাইট মোড',
+    bodyEn: 'Tap this button to switch between dark and light mode.',
+    bodyBn: 'এই বোতামে চাপ দিলে ডার্ক আর লাইট মোড বদলাতে পারবেন।',
+  },
+  {
+    target: 'lang',
+    titleEn: 'Bangla / English',
+    titleBn: 'বাংলা / English',
+    bodyEn: 'Tap this button to read the whole site in Bangla or English.',
+    bodyBn: 'এই বোতামে চাপ দিলে পুরো সাইট বাংলা বা English-এ পড়তে পারবেন।',
+  },
+  {
+    target: 'contact-form',
+    titleEn: 'Send me an email',
+    titleBn: 'ইমেইল পাঠান',
+    bodyEn: 'You can send me an email right from here — just fill in this form.',
+    bodyBn: 'এখান থেকে আমাকে ইমেইল পাঠাতে পারবেন — শুধু এই ফর্মটা পূরণ করুন।',
+  },
+  {
+    target: 'social',
+    titleEn: 'Find me on social media',
+    titleBn: 'সোশ্যাল মিডিয়ায় আমি',
+    bodyEn: 'My Facebook, Instagram and Threads links are here — come say hello.',
+    bodyBn: 'আমার Facebook, Instagram আর Threads লিংক এখানে আছে — এসে হাই বলুন।',
+  },
+]
+
+function CoachTour({ step, rect, onNext, onBack, onClose }) {
+  const nextRef = useRef(null)
+  useEffect(() => { nextRef.current?.focus() }, [step])
+  if (step === null || !rect) return null
+  const info = TOUR_STEPS[step]
+  const last = step === TOUR_STEPS.length - 1
+  const vw = window.innerWidth
+  const vh = window.innerHeight
+  const cardW = Math.min(320, vw - 24)
+  const cardH = 292
+  // below target if it fits, above if that fits, else pinned to viewport bottom
+  const placement = rect.bottom + 18 + cardH < vh ? 'below'
+    : rect.top - 18 - cardH > 72 ? 'above' : 'bottom'
+  const cardLeft = placement === 'bottom'
+    ? (vw - cardW) / 2
+    : Math.min(Math.max(rect.left + rect.width / 2 - cardW / 2, 12), vw - cardW - 12)
+  const cardTop = placement === 'below' ? rect.bottom + 18
+    : placement === 'above' ? rect.top - 18 - cardH : vh - cardH - 16
+  const arrowLeft = Math.min(Math.max(rect.left + rect.width / 2 - cardLeft - 7, 18), cardW - 32)
+  return (
+    <div className="fixed inset-0 z-[75]" role="dialog" aria-modal="false"
+      aria-label={`Site tour, step ${step + 1} of ${TOUR_STEPS.length}: ${info.titleEn}`}>
+      {/* click anywhere outside the card to skip */}
+      <button type="button" aria-label="Skip tour · ট্যুর বাদ দিন" onClick={onClose}
+        className="absolute inset-0 h-full w-full cursor-default" tabIndex={-1} />
+      {/* spotlight ring around the real toggle; huge shadow dims the rest */}
+      <div aria-hidden="true" className="tour-ring pointer-events-none absolute"
+        style={{
+          left: rect.left - 6, top: rect.top - 6,
+          width: rect.width + 12, height: rect.height + 12,
+          borderRadius: rect.height > 100 ? 36 : 9999,
+          transition: rect.height > 100 ? 'none' : undefined,
+        }} />
+      <div className="tour-card absolute rounded-3xl border border-brand-300/40 bg-[#131c33] p-5 text-left shadow-[0_24px_60px_rgba(2,6,23,0.55)]"
+        style={{ left: cardLeft, top: cardTop, width: cardW }}>
+        {placement !== 'bottom' && (
+          <span aria-hidden="true" className={`absolute h-3.5 w-3.5 rotate-45 bg-[#131c33] ${placement === 'below' ? '-top-[7px] border-l border-t' : '-bottom-[7px] border-b border-r'} border-brand-300/40`}
+            style={{ left: arrowLeft }} />
+        )}
+        <div aria-live="polite">
+          <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-brand-300">
+            {step + 1} / {TOUR_STEPS.length}
+          </p>
+          <h2 className="mt-1.5 font-display text-lg font-extrabold text-white">
+            {info.titleEn} <span className="text-brand-200">· {info.titleBn}</span>
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed text-slate-200">{info.bodyEn}</p>
+          <p className="mt-1 text-sm leading-relaxed text-slate-300">{info.bodyBn}</p>
+        </div>
+        <div className="mt-4 flex flex-col gap-2.5">
+          <div className="flex gap-1.5" aria-hidden="true">
+            {TOUR_STEPS.map((_, i) => (
+              <span key={i} className={`h-2 rounded-full transition-all ${i === step ? 'w-6 bg-brand-400' : 'w-2 bg-white/25'}`} />
+            ))}
+          </div>
+          <div className="flex items-center justify-end gap-1">
+            {step > 0 && (
+              <button type="button" onClick={onBack}
+                className="min-h-11 whitespace-nowrap rounded-full px-3 py-2 text-sm font-bold text-slate-300 transition-colors hover:text-white">
+                Back · পিছনে
+              </button>
+            )}
+            {!last && (
+              <button type="button" onClick={onClose}
+                className="min-h-11 whitespace-nowrap rounded-full px-3 py-2 text-sm font-bold text-slate-300 transition-colors hover:text-white">
+                Skip · বাদ দিন
+              </button>
+            )}
+            <button type="button" ref={nextRef} onClick={last ? onClose : onNext}
+              className="min-h-11 whitespace-nowrap rounded-full bg-brand-600 px-5 py-2 text-sm font-extrabold text-white transition-colors hover:bg-brand-500">
+              {last ? 'Got it · বুঝেছি' : 'Next · পরবর্তী'}
+            </button>
+          </div>
+        </div>
+        <button type="button" onClick={onClose} aria-label="Close tour · ট্যুর বন্ধ করুন"
+          className="absolute right-2.5 top-2.5 flex h-9 w-9 items-center justify-center rounded-full text-slate-400 transition-colors hover:bg-white/10 hover:text-white">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+      </div>
+    </div>
+  )
+}
+
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [lang, setLang] = useState(() => localStorage.getItem('portfolio-lang') === 'bn' ? 'bn' : 'en')
@@ -331,6 +452,10 @@ export default function App() {
   const [copied, setCopied] = useState(false)
   const [active, setActive] = useState('home')
   const [showTop, setShowTop] = useState(false)
+  const [tourStep, setTourStep] = useState(null)
+  const [tourRect, setTourRect] = useState(null)
+  const themeBtnRef = useRef(null)
+  const langBtnRef = useRef(null)
   const t = T[lang]
 
   useEffect(() => {
@@ -360,6 +485,55 @@ export default function App() {
     return () => { o.disconnect(); window.removeEventListener('scroll', onScroll) }
   }, [])
 
+
+  const closeTour = () => {
+    setTourStep(null)
+    if (window.scrollY > 4) {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' })
+    }
+  }
+  /* first-visit tour: show if never seen or last seen 48h+ ago */
+  useEffect(() => {
+    let seenAt = 0
+    try { seenAt = Number(localStorage.getItem(TOUR_KEY)) || 0 } catch { seenAt = 0 }
+    if (Date.now() - seenAt < TOUR_RESHOW_MS) return
+    const timer = setTimeout(() => {
+      if (!themeBtnRef.current || !langBtnRef.current) return // fail silently
+      try { localStorage.setItem(TOUR_KEY, String(Date.now())) } catch { /* private mode */ }
+      setTourStep(0)
+    }, 800)
+    return () => clearTimeout(timer)
+  }, [])
+  useEffect(() => {
+    if (tourStep === null) return
+    const target = document.querySelector(`[data-tour="${TOUR_STEPS[tourStep].target}"]`)
+    if (!target) { requestAnimationFrame(() => setTourStep(null)); return }
+    const measure = () => setTourRect(target.getBoundingClientRect())
+    // bring the target into view: header steps back to top, contact steps scroll down
+    const r = target.getBoundingClientRect()
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (tourStep < 2) {
+      if (window.scrollY > 4) window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' })
+    } else if (r.top < 96 || r.bottom > window.innerHeight - 8) {
+      const center = TOUR_STEPS[tourStep].target === 'social'
+      const y = window.scrollY + r.top - (center ? Math.max(96, (window.innerHeight - r.height) / 2 - 60) : 96)
+      window.scrollTo({ top: Math.max(0, y), behavior: reduced ? 'auto' : 'smooth' })
+    }
+    measure()
+    const settle = setTimeout(measure, 650)
+    const onKey = (e) => { if (e.key === 'Escape') closeTour() }
+    window.addEventListener('resize', measure)
+    window.addEventListener('scroll', measure, { passive: true })
+    window.addEventListener('keydown', onKey)
+    return () => {
+      clearTimeout(settle)
+      window.removeEventListener('resize', measure)
+      window.removeEventListener('scroll', measure)
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [tourStep])
+
   const copyEmail = async () => {
     try { await navigator.clipboard.writeText(EMAIL) }
     catch {
@@ -370,13 +544,13 @@ export default function App() {
   }
 
   const langBtn = (
-    <button onClick={() => setLang(lang === 'en' ? 'bn' : 'en')} aria-label={lang === 'en' ? 'বাংলায় দেখুন' : 'View in English'}
+    <button ref={langBtnRef} data-tour="lang" onClick={() => setLang(lang === 'en' ? 'bn' : 'en')} aria-label={lang === 'en' ? 'বাংলায় দেখুন' : 'View in English'}
       className="flex min-h-11 min-w-11 items-center justify-center rounded-full border border-white/20 px-3.5 text-sm font-semibold text-white transition-colors hover:border-brand-400 hover:text-brand-300">
       {lang === 'en' ? 'বাং' : 'EN'}
     </button>
   )
   const themeBtn = (
-    <button onClick={() => setDark(!dark)} aria-label={dark ? 'Light mode' : 'Dark mode'}
+    <button ref={themeBtnRef} data-tour="theme" onClick={() => setDark(!dark)} aria-label={dark ? 'Light mode' : 'Dark mode'}
       aria-pressed={dark} className="flex h-11 w-11 items-center justify-center rounded-full border border-white/20 text-white transition-colors hover:border-brand-400 hover:text-brand-300">
       {dark ? (
         <svg className="h-4.5 w-4.5" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
@@ -419,6 +593,10 @@ export default function App() {
           </div>
         )}
       </header>
+      <CoachTour step={tourStep} rect={tourStep === null ? null : tourRect}
+        onNext={() => setTourStep((v) => (v === null ? null : Math.min(v + 1, TOUR_STEPS.length - 1)))}
+        onBack={() => setTourStep((v) => (v === null ? null : Math.max(v - 1, 0)))}
+        onClose={closeTour} />
 
       <main id="main" tabIndex={-1}>
       {/* HERO */}
@@ -884,6 +1062,7 @@ export default function App() {
                   <span className="mt-2.5 block font-display font-extrabold">{t.downloadCv}</span>
                 </a>
               </div>
+              <div data-tour="social" className="rounded-[1.6rem]">
               <p className="mt-8 text-center text-xs font-extrabold uppercase tracking-[0.22em] text-slate-300">{t.followMe}</p>
               <div className="mt-3 grid grid-cols-3 gap-4">
                 <a href={FACEBOOK} target="_blank" rel="noreferrer" aria-label="Facebook" className="group rounded-[1.6rem] border border-white/12 bg-white/[0.06] p-5 text-center text-white transition-all hover:-translate-y-1 hover:border-brand-300/50 hover:bg-white/[0.1]">
@@ -898,6 +1077,7 @@ export default function App() {
                   <span className="mx-auto flex h-[30px] items-center justify-center font-display text-[26px] font-extrabold leading-none transition-transform group-hover:scale-110" aria-hidden="true">@</span>
                   <span className="mt-2.5 block font-display text-sm font-extrabold sm:text-base">Threads</span>
                 </a>
+              </div>
               </div>
               <p className="mt-5 text-center text-sm font-semibold text-slate-300">{t.cvUpdated}</p>
             </div>
