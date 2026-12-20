@@ -335,3 +335,14 @@ html[lang="bn"] * {
   .tour-ring, .tour-card { animation: none !important; transition: none !important; }
   .tour-ring { box-shadow: 0 0 0 9999px rgba(5, 8, 18, 0.72); }
 }
+
+/* ---- Animated >SM_ logo ---- */
+@keyframes logo-draw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+@keyframes logo-blink { 0%, 55% { opacity: 1; } 56%, 100% { opacity: 0; } }
+.logo-mark .logo-draw { stroke-dasharray: 100; stroke-dashoffset: 0; animation: logo-draw 0.7s ease-out both; }
+.logo-mark .logo-s { animation-delay: 0.25s; }
+.logo-mark .logo-m { animation-delay: 0.55s; }
+.logo-mark .logo-cursor { animation: logo-blink 1.2s steps(1) 1.3s infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .logo-mark .logo-draw, .logo-mark .logo-cursor { animation: none !important; stroke-dashoffset: 0; opacity: 1; }
+}

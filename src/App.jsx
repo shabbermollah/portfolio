@@ -37,6 +37,18 @@ function Icon({ name, size = 20, className = '' }) {
     </svg>
   )
 }
+/* Animated >SM_ terminal logo: draw-in on load, cursor blink loop (CSS only) */
+function LogoMark({ size = 40 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 64 64" className="logo-mark shrink-0" aria-hidden="true" focusable="false">
+      <rect x="2" y="2" width="60" height="60" rx="14" fill="#0f172a" stroke="#334155" strokeWidth="2" />
+      <path className="logo-draw logo-prompt" pathLength="100" d="M8 24 L14.5 31 L8 38" fill="none" stroke="#a78bfa" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+      <g transform="translate(18.5 18)"><path className="logo-draw logo-s" pathLength="100" d="M17 5 C15 1.5 7 1 5 4.5 C3 8 7 10 11 11.5 C15 13 18 15 17 19 C16 23 8 23.5 5 19.5" fill="none" stroke="#ffffff" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" /></g>
+      <g transform="translate(39.5 18)"><path className="logo-draw logo-m" pathLength="100" d="M2 23 V2 L10 12 L18 2 V23" fill="none" stroke="#ffffff" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" /></g>
+      <path className="logo-cursor" d="M41 50 H56" fill="none" stroke="#a78bfa" strokeWidth="4.5" strokeLinecap="round" />
+    </svg>
+  )
+}
 /* render **highlighted** phrases with gradient */
 function Rich({ text }) {
   return text.split('**').map((part, i) =>
@@ -605,7 +617,7 @@ export default function App() {
       <header className="sticky top-0 z-50 border-b border-white/10 bg-[#0a101f]/92 backdrop-blur-xl shadow-[0_6px_24px_rgba(2,6,23,0.3)]">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-5 sm:px-8 md:h-20">
           <a href="#home" className="flex min-h-11 shrink-0 items-center gap-2 font-display text-lg font-bold text-white">
-            <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-brand-600">S</span>
+            <LogoMark size={40} />
             Shabber<span className="text-gradient-animated">.</span>
           </a>
           <nav className="hidden items-center gap-6 text-sm font-medium text-slate-300 lg:flex xl:gap-8">
@@ -1132,7 +1144,7 @@ export default function App() {
         <div className="orb -left-24 top-10 h-64 w-64 bg-brand-600/20" aria-hidden="true" />
           <div className="relative mx-auto max-w-7xl px-5 pb-10 pt-14 sm:px-8">
           <div className="flex flex-col items-center text-center">
-            <span className="flex h-14 w-14 items-center justify-center rounded-[1.2rem] bg-brand-600 font-display text-2xl font-extrabold text-white">S</span>
+            <LogoMark size={56} />
             <p className="mt-5 font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl">Shabber <span className="text-gradient-animated">Mollah</span></p>
             <p className="mt-3 max-w-xl text-sm font-semibold leading-relaxed text-slate-300 sm:text-base">{t.roles.join('  ·  ')}</p>
           </div>
