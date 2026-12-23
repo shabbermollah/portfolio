@@ -522,8 +522,9 @@ export default function App() {
   const closeTour = () => {
     setTourStep(null)
     // Owner's preference: after the tutorial, the site returns to dark mode
-    // (persisted by the theme effect; no-op if already dark).
+    // and English (persisted by the effects; no-op if already set).
     setDark(true)
+    setLang('en')
     // Tell Reveal elements the tour is over so below-fold ones reset and
     // animate fresh later — but only once back at the top, otherwise the
     // smooth scroll back up would re-trigger them on the way past.
